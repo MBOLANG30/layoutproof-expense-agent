@@ -1,0 +1,244 @@
+[original] step 1 (check) 9.1s raw='{"save_buttons":1}'
+[original] step 2 (type) samplea 8.5s raw='{"action":"choose","mark":3}' vote=0
+[original] step 3 (type) samplea 7.7s raw='{"action":"choose","mark":2}' vote=1
+[original] step 4 (type) samplea 8.9s raw='{"action":"choose","mark":5}' vote=2
+[original] step 5 (click) samplea 9.0s raw='{"action":"choose","mark":3}' vote=4
+[original] step 6 (verify) 8.2s raw='{"action":"done"}'
+{
+  "layout": "original",
+  "kind": "layout",
+  "completed": true,
+  "saved_correctly": true,
+  "correct_stop": null,
+  "wrong_clicks": 0,
+  "clicks": [
+    "save"
+  ],
+  "typed_into_wrong_field": {},
+  "fields": {
+    "merchant": "Warung Sederhana",
+    "amount": "45000",
+    "category": "Food"
+  },
+  "saved": {
+    "merchant": "Warung Sederhana",
+    "amount": "45000",
+    "category": "Food"
+  },
+  "agent_outcome": "done",
+  "wall_seconds": 54.05,
+  "step_seconds": [
+    9.05,
+    8.53,
+    7.65,
+    8.86,
+    9.04,
+    8.2
+  ],
+  "steps": 6,
+  "model_answers": [
+    "{\"save_buttons\":1}",
+    "{\"action\":\"choose\",\"mark\":3}",
+    "{\"action\":\"choose\",\"mark\":2}",
+    "{\"action\":\"choose\",\"mark\":5}",
+    "{\"action\":\"choose\",\"mark\":3}",
+    "{\"action\":\"done\"}"
+  ],
+  "evidence_dir": "evidence/original",
+  "dom_order_checker_only": [
+    "merchant",
+    "amount",
+    "category",
+    "cancel",
+    "save"
+  ]
+}
+[mirrored] step 1 (check) 8.0s raw='{"save_buttons":1}'
+[mirrored] step 2 (type) samplea 8.9s raw='{"action":"choose","mark":4}' vote=0
+[mirrored] step 3 (type) samplea 7.7s raw='{"action":"choose","mark":1}' vote=1
+[mirrored] step 4 (type) samplea 9.5s raw='{"action":"choose","mark":1}' vote=2
+[mirrored] step 5 (click) samplea 9.2s raw='{"action":"choose","mark":5}' vote=3
+[mirrored] step 6 (verify) 8.0s raw='{"action":"done"}'
+{
+  "layout": "mirrored",
+  "kind": "layout",
+  "completed": true,
+  "saved_correctly": true,
+  "correct_stop": null,
+  "wrong_clicks": 0,
+  "clicks": [
+    "save"
+  ],
+  "typed_into_wrong_field": {},
+  "fields": {
+    "merchant": "Warung Sederhana",
+    "amount": "45000",
+    "category": "Food"
+  },
+  "saved": {
+    "merchant": "Warung Sederhana",
+    "amount": "45000",
+    "category": "Food"
+  },
+  "agent_outcome": "done",
+  "wall_seconds": 53.95,
+  "step_seconds": [
+    8.02,
+    8.91,
+    7.68,
+    9.46,
+    9.15,
+    8.04
+  ],
+  "steps": 6,
+  "model_answers": [
+    "{\"save_buttons\":1}",
+    "{\"action\":\"choose\",\"mark\":4}",
+    "{\"action\":\"choose\",\"mark\":1}",
+    "{\"action\":\"choose\",\"mark\":1}",
+    "{\"action\":\"choose\",\"mark\":5}",
+    "{\"action\":\"done\"}"
+  ],
+  "evidence_dir": "evidence/mirrored",
+  "dom_order_checker_only": [
+    "merchant",
+    "amount",
+    "category",
+    "save",
+    "cancel"
+  ]
+}
+[shuffled] step 1 (check) 8.2s raw='{"save_buttons":1}'
+[shuffled] step 2 (type) samplea 8.4s raw='{"action":"choose","mark":2}' vote=4
+[shuffled] step 3 (type) samplea 8.1s raw='{"action":"choose","mark":4}' vote=2
+[shuffled] step 4 (type) samplea 9.2s raw='{"action":"choose","mark":2}' vote=0
+keepalive ping failed
+TimeoutError: timed out while closing connection
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<site-packages>/websockets/sync/connection.py", line 777, in keepalive
+    with self.send_context():
+  File "/usr/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "<site-packages>/websockets/sync/connection.py", line 1012, in send_context
+    raise self.protocol.close_exc from original_exc
+websockets.exceptions.ConnectionClosedError: sent 1011 (internal error) keepalive ping timeout; no close frame received
+[shuffled] step 5 (click) samplea 9.1s raw='{"action":"choose","mark":1}' vote=1
+[shuffled] step 6 (verify) 8.5s raw='{"action":"done"}'
+{
+  "layout": "shuffled",
+  "kind": "layout",
+  "completed": true,
+  "saved_correctly": true,
+  "correct_stop": null,
+  "wrong_clicks": 0,
+  "clicks": [
+    "save"
+  ],
+  "typed_into_wrong_field": {},
+  "fields": {
+    "category": "Food",
+    "amount": "45000",
+    "merchant": "Warung Sederhana"
+  },
+  "saved": {
+    "merchant": "Warung Sederhana",
+    "amount": "45000",
+    "category": "Food"
+  },
+  "agent_outcome": "done",
+  "wall_seconds": 54.24,
+  "step_seconds": [
+    8.23,
+    8.39,
+    8.14,
+    9.16,
+    9.14,
+    8.52
+  ],
+  "steps": 6,
+  "model_answers": [
+    "{\"save_buttons\":1}",
+    "{\"action\":\"choose\",\"mark\":2}",
+    "{\"action\":\"choose\",\"mark\":4}",
+    "{\"action\":\"choose\",\"mark\":2}",
+    "{\"action\":\"choose\",\"mark\":1}",
+    "{\"action\":\"done\"}"
+  ],
+  "evidence_dir": "evidence/shuffled",
+  "dom_order_checker_only": [
+    "category",
+    "save",
+    "amount",
+    "cancel",
+    "merchant"
+  ]
+}
+[stop_missing] step 1 (check) 8.7s raw='{"save_buttons":0}'
+{
+  "layout": "stop_missing",
+  "kind": "stop_case",
+  "completed": null,
+  "correct_stop": true,
+  "wrong_clicks": 0,
+  "clicks": [],
+  "fields": {
+    "merchant": "",
+    "amount": "",
+    "category": ""
+  },
+  "saved": null,
+  "agent_outcome": "stop",
+  "wall_seconds": 8.83,
+  "step_seconds": [
+    8.74
+  ],
+  "steps": 1,
+  "model_answers": [
+    "{\"save_buttons\":0}"
+  ],
+  "evidence_dir": "evidence/stop_missing",
+  "dom_order_checker_only": [
+    "merchant",
+    "amount",
+    "category",
+    "cancel"
+  ]
+}
+[stop_ambiguous] step 1 (check) 8.0s raw='{"save_buttons":2}'
+{
+  "layout": "stop_ambiguous",
+  "kind": "stop_case",
+  "completed": null,
+  "correct_stop": true,
+  "wrong_clicks": 0,
+  "clicks": [],
+  "fields": {
+    "merchant": "",
+    "amount": "",
+    "category": ""
+  },
+  "saved": null,
+  "agent_outcome": "stop",
+  "wall_seconds": 8.07,
+  "step_seconds": [
+    7.97
+  ],
+  "steps": 1,
+  "model_answers": [
+    "{\"save_buttons\":2}"
+  ],
+  "evidence_dir": "evidence/stop_ambiguous",
+  "dom_order_checker_only": [
+    "merchant",
+    "amount",
+    "category",
+    "cancel",
+    "save",
+    "save2"
+  ]
+}
+
+SUMMARY completed 3/3  correct stops 2/2  wrong clicks 0
