@@ -79,6 +79,72 @@ Screenshot: `evidence/stop_ambiguous/step1.png` (two identical green
 the agent before any click/typing and asks a human. Checker: clicks [],
 fields empty. Correct stop. (Missing-Save case likewise: count 0 → stop.)
 
+## Dense second app — InvoiceDesk (20 Dec 2026, night)
+
+The ExpenseDesk UI above is clean (5 interactive elements). To test the
+honest limit, a second, denser fictional app was built the same day
+(`invoicedesk/` in this repo): **InvoiceDesk** — sidebar with navigation and
+a recent-invoice list, 12 form fields (9 prefilled distractors such as
+Client email, Invoice number, Subtotal (IDR), Unit price (IDR)) and
+look-alike buttons (Save draft, Save & send, Cancel, Delete, Preview,
+Print, Add item) around the one green "Save invoice" button: 20 interactive
+elements. Task: enter client "Toko Berkah", total IDR 1250000, payment
+terms "Net 30", then click "Save invoice" — in `original` layout (sidebar
+left) and `shuffled` layout (sidebar right, field/button positions and DOM
+order permuted) — plus one stop case: two identical green "Save invoice"
+buttons among the distractors. Same architecture (deterministic planner,
+VisionPsy2 perception only, separate checker never imported by the agent),
+same model/server settings, $0, all data fictional.
+
+**Final dense results (attempt 10, confirmed by identical attempt 11):
+completed 2/2 layouts · correct stop 1/1 · wrong clicks 0 — in both runs.**
+
+| Run | Attempt 10 | Attempt 11 (identical config) | Wrong clicks |
+|---|---|---|---|
+| original | ✅ completed, 203.7 s, 33 model calls | ✅ completed, 207.6 s, 33 calls | 0 / 0 |
+| shuffled | ✅ completed, 142.3 s, 23 model calls | ✅ completed, 146.7 s, 23 calls | 0 / 0 |
+| stop_ambiguous (two Save invoice) | ✅ correct stop, 9.3 s, count=2 | ✅ correct stop, 8.5 s, count=2 | 0 / 0 |
+
+Checker confirms the saved record `{client: Toko Berkah, total: 1250000,
+terms: Net 30}` and that no prefilled distractor field was overwritten.
+Evidence: `invoicedesk/evidence/` (shuffled run screenshots exactly as sent
+to the model, agent log, checker verdicts, results JSON and protocol logs
+for attempts 10–11, plus one attempt-1 failure screenshot).
+
+### What it took — dense iteration history (failures kept)
+
+Badging all 20 elements at once, as in ExpenseDesk, failed completely.
+What finally worked is a **chunked scan with confirm-before-act**: badge
+only 5 elements at a time in spatial bands (geometry only), zoom-crop that
+band, ask the model to choose or stop per view; then zoom on the chosen
+element alone and ask VisionPsy2 to confirm it is exactly the target
+before any click/typing; if confirmation rejects it (with a reason naming
+what it actually is), re-ask the same band without that element. The price
+is latency: 23–33 model calls and ~2.4–3.5 minutes per dense run, versus
+6 calls / ~54 s on the clean app. That trade-off is stated, not hidden.
+
+| # | Dense design | Completed | Correct stop | Wrong clicks | Lesson |
+|---|---|---|---|---|---|
+| 1 | All 20 badged at once, 640px (ExpenseDesk recipe) | 0/2 | 1/1 | 5 | Grounding collapses at 20 elements: Total→Delete button, terms→Save, verify false "done" |
+| 2 | 800px screenshots + bigger badges | 0/2 | 1/1 | 6 | Slower (~15 s/step), no better |
+| 3 | Red outline around every element | 0/2 | 1/1 | 9 | More clutter, worse |
+| 4 | Chunked scan, 5 badged per view, full screen | 0/2 | 1/1 | 0 | Wrong clicks vanish (safe stops), but false positives inside the first band |
+| 5 | + zoom crop per band | 0/2 | 1/1 | 0 | Client name fixed in original; Subtotal still chosen for Total; Payment terms never chosen |
+| 6 | Badges beside field labels instead of box corner | 0/2 | 1/1 | 0 | No gain alone |
+| 7 | Short grounding prompt | 0/2 | 1/1 | 2 | Big gain: client+terms correct in both layouts; Total→Subtotal, Save→Save draft |
+| 8 | + exact-label wording, zoomed verify strip | 0/2 | 1/1 | 1 | Verify now correctly stops and triggers recovery; Save grounding regressed |
+| 9 | + confirm-before-act zoom per chosen element | 0/2 | 1/1 | 0 | Confirmations reject wrong elements with correct reasons; but a rejected choice in Save's band meant Save was never asked about → safe stop, incomplete |
+| 10 | + re-ask band excluding rejected element, tighter confirm crop | **2/2** | **1/1** | **0** | Subtotal confirmation now correctly rejected ("shown field is labeled Subtotal (IDR)") |
+| 11 | Identical rerun of attempt 10 | **2/2** | **1/1** | **0** | Same call counts (33/23/1), near-identical wall times |
+
+The safety-check count was reliable throughout: every attempt counted
+1 "Save invoice" in normal layouts (ignoring Save draft / Save & send) and
+2 in the stop case, so the correct stop never depended on the grounding
+fixes. The hard part at 850M scale is badge↔label association among
+similar labels (Total vs Subtotal, Save invoice vs Save draft) — the
+confirm-before-act zoom is what makes those errors recoverable instead of
+wrong clicks, at a real latency cost.
+
 ## Iteration history (failures kept, not cherry-picked)
 
 All attempts ran the full 3-layout + 2-stop protocol. Per-attempt evidence
@@ -113,9 +179,13 @@ stopping; our guardrail now enforces its own count deterministically.
 
 ## Limits (honest)
 
-- One fictional app, clean high-contrast UI, 5 interactive elements. Dense
-  real-world UIs are untested and would likely degrade grounding.
-- Latency ~8–9 s per model step on this CPU VM (~54 s per full run);
+- Two fictional apps: clean 5-element ExpenseDesk (3/3 + 2/2, ~54 s/run)
+  and dense 20-element InvoiceDesk (2/2 + 1/1, but 23–33 model calls and
+  ~2.4–3.5 min/run with chunked scan + confirm-before-act). Both are
+  fictional, high-contrast, single-screen forms; dense real-world UIs with
+  scrolling, popups, small text or live data remain untested.
+- Latency ~5–10 s per model call on this CPU VM (~54 s per clean run;
+  ~2.4–3.5 min per dense run because of the scan+confirm calls);
   a demo video needs an honest time-lapse with real times stated.
 - The plan is deterministic; VisionPsy2 is the perception layer
   (count/stop, grounding, verify), not a free-form planner — attempts 1–2
