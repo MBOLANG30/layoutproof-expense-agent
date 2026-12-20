@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>InvoiceDesk</title>
+<style>
+  * { box-sizing: border-box; font-family: DejaVu Sans, Arial, sans-serif; }
+  body { margin:0; background:#eef1f6; color:#141414; width:1024px; height:640px; overflow:hidden; }
+  #sidebar { position:absolute; top:0; width:204px; height:640px; background:#172554; color:#dbeafe; padding:16px 14px; }
+  #sidebar .logo { font-size:24px; font-weight:bold; color:#fff; margin-bottom:4px; }
+  #sidebar .sub { font-size:13px; color:#93c5fd; margin-bottom:16px; }
+  #sidebar .nav { font-size:17px; padding:7px 10px; border-radius:7px; }
+  #sidebar .nav.active { background:#1d4ed8; color:#fff; font-weight:bold; }
+  #sidebar h3 { font-size:13px; color:#93c5fd; margin:16px 10px 6px; text-transform:uppercase; }
+  #sidebar .inv { font-size:13px; white-space:nowrap; padding:6px 10px; border-bottom:1px solid #1e3a8a; }
+  #sidebar .inv b { color:#fff; }
+  #sidebar .inv span { float:right; color:#93c5fd; }
+  #topbar { position:absolute; top:0; height:52px; background:#fff; border-bottom:2px solid #cbd5e1;
+            font-size:16px; color:#475569; padding:14px 22px; }
+  #topbar b { color:#141414; font-size:19px; }
+  #topbar .right { float:right; }
+  h1 { position:absolute; font-size:24px; margin:0; }
+  #banner { position:absolute; font-size:19px; font-weight:bold; }
+  #banner.ok { color:#15803d; } #banner.err { color:#b91c1c; }
+  .field { position:absolute; }
+  .field label { display:block; font-size:19px; color:#374151; margin-bottom:3px; padding-left:26px; }
+  .field input { width:100%; height:38px; font-size:20px; padding:6px 12px;
+                 border:2px solid #788296; border-radius:8px; background:#fff; }
+  button { position:absolute; height:50px; font-size:19px; border-radius:8px; cursor:pointer;
+           background:#fff; color:#282828; border:2px solid #788296; padding:0 6px; }
+  button.save { background:#16a34a; color:#fff; border:none; font-weight:bold; }
+  button.danger { color:#b91c1c; border-color:#b91c1c; }
+  button.draft { background:#fef9c3; }
+  button.send { background:#dbeafe; }
+</style>
+</head>
+<body>
+<div id="sidebar"></div>
+<div id="topbar"></div>
+<h1 id="title">New invoice</h1>
+<div id="banner"></div>
+<div id="stage"></div>
+<script>
+// Fictional dense demo app (second app, added 20 Dec 2026). All data is
+// invented; nothing leaves this page. Layout chosen by ?layout=.
+// State below is read ONLY by checker.py; the agent sees screenshots.
+const layout = new URLSearchParams(location.search).get('layout') || 'original';
+window.__saved = null;
+window.__clicks = [];
+window.__saveAttempts = 0;
+
+// 12 form fields; 3 are the task targets (empty), 9 are prefilled distractors.
+const F = {
+  client:  {label:'Client name',      value:''},
+  email:   {label:'Client email',     value:'billing@toko.example'},
+  invno:   {label:'Invoice number',   value:'INV-2026-014'},
+  issued:  {label:'Issue date',       value:'2026-12-20'},
+  due:     {label:'Due date',         value:'2027-01-19'},
+  item:    {label:'Item description', value:'Design service'},
+  qty:     {label:'Quantity',         value:'1'},
+  price:   {label:'Unit price (IDR)', value:'1250000'},
+  subtotal:{label:'Subtotal (IDR)',   value:'1250000'},
+  tax:     {label:'Tax (IDR)',        value:'0'},
+  total:   {label:'Total (IDR)',      value:''},
+  terms:   {label:'Payment terms',    value:''},
+};
+const B = {
+  add_item:   {text:'Add item',     cls:''},
+  preview:    {text:'Preview',      cls:''},
+  print:      {text:'Print',        cls:''},
+  delete_btn: {text:'Delete',       cls:'danger'},
+  cancel:     {text:'Cancel',       cls:''},
+  save_draft: {text:'Save draft',   cls:'draft'},
+  save_send:  {text:'Save & send',  cls:'send'},
+  save:       {text:'Save invoice', cls:'save'},
+  save2:      {text:'Save invoice', cls:'save'},
+};
+// Grid slots for fields: two columns. Original main area x>=228 (sidebar left);
+// shuffled main area x<=796 (sidebar right) with field positions permuted.
+const COLS = {original:[232, 628], shuffled:[24, 420], stop_ambiguous:[232, 628]};
+const ROWS = [94, 154, 214, 274, 334, 394];   // 6 rows x 2 cols = 12 fields
+const FW = 372;                                 // field width
+const FIELD_ORDER = {
+  original:       ['client','email','invno','issued','due','item','qty','price','subtotal','tax','total','terms'],
+  shuffled:       ['terms','invno','tax','client','price','due','email','total','item','subtotal','issued','qty'],
+  stop_ambiguous: ['client','email','invno','issued','due','item','qty','price','subtotal','tax','total','terms'],
+};
+// Explicit button geometry per layout: id -> [x, y, w]. Distractor/action
+// buttons in the bottom row; "Save invoice" (only green button) above it.
+const BPOS = {
+  original: {
+    add_item:[232,530,104], preview:[342,530,96], print:[444,530,76],
+    delete_btn:[526,530,88], cancel:[620,530,96], save_draft:[722,530,112],
+    save_send:[840,530,160], save:[788,466,212],
+  },
+  shuffled: {
+    save:[24,466,212], save_send:[24,530,160], save_draft:[190,530,112],
+    cancel:[308,530,96], delete_btn:[410,530,88], print:[504,530,76],
+    preview:[586,530,96], add_item:[688,530,104],
+  },
+  stop_ambiguous: {
+    add_item:[232,530,104], preview:[342,530,96], print:[444,530,76],
+    delete_btn:[526,530,88], cancel:[620,530,96], save_draft:[722,530,112],
+    save_send:[840,530,160], save:[560,466,212], save2:[788,466,212],
+  },
+};
+const ORDER = {  // DOM order also changes in shuffled, like a real redesign
+  original:       [...FIELD_ORDER.original, 'add_item','preview','print','delete_btn','cancel','save_draft','save_send','save'],
+  shuffled:       ['save','terms','cancel','invno','tax','save_draft','client','price','delete_btn','due','email','total','print','item','subtotal','save_send','issued','qty','preview','add_item'],
+  stop_ambiguous: [...FIELD_ORDER.stop_ambiguous, 'add_item','preview','print','delete_btn','cancel','save_draft','save_send','save','save2'],
+};
+
+const sidebar = document.getElementById('sidebar');
+const sideRight = layout === 'shuffled';
+sidebar.style.left = sideRight ? '820px' : '0px';
+sidebar.innerHTML =
+  '<div class="logo">InvoiceDesk</div><div class="sub">Fictional demo workspace</div>' +
+  ['Dashboard','Invoices','Clients','Products','Reports','Settings']
+    .map(n => '<div class="nav' + (n==='Invoices'?' active':'') + '">' + n + '</div>').join('') +
+  '<h3>Recent invoices</h3>' +
+  [['INV-2026-013','Paid'],['INV-2026-012','Sent'],['INV-2026-011','Paid'],
+   ['INV-2026-010','Overdue'],['INV-2026-009','Draft']]
+    .map(([n,s]) => '<div class="inv"><b>' + n + '</b><span>' + s + '</span></div>').join('');
+
+const mainLeft = sideRight ? 0 : 204;
+const topbar = document.getElementById('topbar');
+topbar.style.left = mainLeft + 'px'; topbar.style.width = '820px';
+topbar.innerHTML = '<b>Invoices</b> &nbsp;/&nbsp; New invoice' +
+  '<span class="right">Search invoices &nbsp;|&nbsp; Help &nbsp;|&nbsp; Demo user</span>';
+const title = document.getElementById('title');
+title.style.left = (mainLeft + 28) + 'px'; title.style.top = '60px';
+const banner = document.getElementById('banner');
+banner.style.left = (mainLeft + 300) + 'px'; banner.style.top = '64px';
+
+const stage = document.getElementById('stage');
+function doSave(which) {
+  window.__clicks.push(which); window.__saveAttempts++;
+  const v = id => document.getElementById('in-' + id).value.trim();
+  const rec = {client: v('client'), total: v('total'), terms: v('terms')};
+  if (!rec.client || !rec.total || !rec.terms) {
+    banner.className = 'err';
+    banner.textContent = 'Please fill Client name, Total and Payment terms.';
+    return;
+  }
+  window.__saved = rec;
+  banner.className = 'ok';
+  banner.textContent = 'Saved: ' + rec.client + ' - IDR ' + rec.total + ' - ' + rec.terms;
+}
+for (const id of ORDER[layout]) {
+  if (F[id]) {
+    const slot = FIELD_ORDER[layout].indexOf(id);
+    const x = COLS[layout][slot % 2], y = ROWS[Math.floor(slot / 2)];
+    const d = document.createElement('div');
+    d.className = 'field';
+    d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.width = FW + 'px';
+    d.innerHTML = '<label>' + F[id].label + '</label>' +
+      '<input id="in-' + id + '" data-eid="' + id + '" autocomplete="off" value="' + F[id].value + '">';
+    stage.appendChild(d);
+  } else {
+    const [x, y, w] = BPOS[layout][id];
+    const b = document.createElement('button');
+    b.className = B[id].cls; b.dataset.eid = id; b.textContent = B[id].text;
+    b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.width = w + 'px';
+    b.onclick = () => {
+      if (id === 'save' || id === 'save2') doSave(id);
+      else {
+        window.__clicks.push(id);
+        banner.className = 'err';
+        banner.textContent = B[id].text + ' clicked (demo only).';
+      }
+    };
+    stage.appendChild(b);
+  }
+}
+document.title = 'InvoiceDesk ' + layout;
+</script>
+</body>
+</html>
