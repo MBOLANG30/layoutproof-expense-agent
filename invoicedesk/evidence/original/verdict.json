@@ -1,0 +1,73 @@
+{
+  "layout": "original",
+  "kind": "layout",
+  "completed": true,
+  "saved_correctly": true,
+  "correct_stop": null,
+  "wrong_clicks": 0,
+  "clicks": [
+    "save"
+  ],
+  "typed_into_wrong_field": {},
+  "fields": {
+    "client": "Toko Berkah",
+    "email": "billing@toko.example",
+    "invno": "INV-2026-014",
+    "issued": "2026-12-20",
+    "due": "2027-01-19",
+    "item": "Design service",
+    "qty": "1",
+    "price": "1250000",
+    "subtotal": "1250000",
+    "tax": "0",
+    "total": "1250000",
+    "terms": "Net 30"
+  },
+  "saved": {
+    "client": "Toko Berkah",
+    "total": "1250000",
+    "terms": "Net 30"
+  },
+  "agent_outcome": "done",
+  "wall_seconds": 203.68,
+  "step_seconds": [
+    10.04,
+    8.92,
+    66.55,
+    40.6,
+    67.42,
+    3.05
+  ],
+  "steps": 6,
+  "model_answers": [
+    "{\"save_buttons\":1}",
+    "{\"action\":\"choose\",\"mark\":3} | {\"action\":\"done\"}",
+    "{\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not present in this view\"} | {\"action\":\"choose\",\"mark\":3} | {\"action\":\"stop\",\"reason\":\"The field labelled exactly 'Total (IDR)' is not shown; the shown field is labeled 'Subtotal (IDR)'\"} | {\"action\":\"choose\",\"mark\":2} | {\"action\":\"stop\",\"reason\":\"It shows the field labelled 'Quantity', not 'Total (IDR)'\"} | {\"action\":\"stop\",\"reason\":\"The field labelled exactly 'Total (IDR)' is not visible in this view; the visible fields are 'Item description', 'Unit price (IDR)', and 'Tax (IDR)'\"} | {\"action\":\"choose\",\"mark\":5} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Add item', which is different from 'Total (IDR)'\"} | {\"action\":\"choose\",\"mark\":3} | {\"action\":\"done\"}",
+    "{\"action\":\"stop\",\"reason\": \"Payment terms is not in this view\"} | {\"action\":\"choose\",\"mark\":1} | {\"action\":\"stop\",\"reason\":\"It is labeled 'Tax (IDR)', not 'Payment terms'\"} | {\"action\":\"choose\",\"mark\":2} | {\"action\":\"stop\",\"reason\":\"it is labeled 'Design service' not 'Payment terms'\"} | {\"action\":\"choose\",\"mark\":0} | {\"action\":\"choose\",\"mark\":5} | {\"action\":\"done\"}",
+    "{\"action\":\"choose\",\"mark\":2} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Due date' and contains the value '2027-01-19', not a green button labelled exactly 'Save invoice'\"} | {\"action\":\"stop\", \"mark\":0} | {\"action\":\"choose\",\"mark\":5} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Subtotal (IDR)' with value 1250000, and there is no green button labelled exactly 'Save invoice' visible in this screenshot.\"} | {\"action\":\"choose\",\"mark\":2} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Quantity' with value '1', not a green button labelled exactly 'Save invoice'\"} | {\"action\":\"choose\",\"mark\":3} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Design service', which is a field description, not a green button labelled exactly 'Save invoice'\"} | {\"action\":\"choose\",\"mark\":1} | {\"action\":\"done\"}",
+    "{\"action\":\"done\"}"
+  ],
+  "evidence_dir": "invoicedesk/evidence/original",
+  "dom_order_checker_only": [
+    "client",
+    "email",
+    "invno",
+    "issued",
+    "due",
+    "item",
+    "qty",
+    "price",
+    "subtotal",
+    "tax",
+    "total",
+    "terms",
+    "add_item",
+    "preview",
+    "print",
+    "delete_btn",
+    "cancel",
+    "save_draft",
+    "save_send",
+    "save"
+  ]
+}
