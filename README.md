@@ -12,6 +12,11 @@ the machine: the model runs locally via llama.cpp.
 
 **Result (20 Dec 2026, real runs): completed 3/3 layouts · correct stops 2/2 ·
 wrong clicks 0**, confirmed in two consecutive identical protocol runs.
+**Dense second app (same day, night):** a 20-element InvoiceDesk form with
+sidebar, 9 prefilled distractor fields and look-alike Save draft / Save & send
+buttons — **completed 2/2 layouts · correct stop 1/1 · wrong clicks 0**, also
+in two consecutive identical runs, at a stated latency cost (23–33 model
+calls, ~2.4–3.5 min/run vs 6 calls / ~54 s on the clean app).
 Full numbers, failures and limits: [RESULTS.md](RESULTS.md).
 
 **Demo video (78 s, ≤2 min):**
@@ -59,6 +64,11 @@ Built for this entry (this repo):
   `agent-log.json` (model answers + actions), `verdict.json` (checker),
   `results-attempt9.json` / `results-attempt10.json`, protocol logs.
 - `RESULTS.md` — protocol results, iteration history (failures kept), limits.
+- `invoicedesk/` — the dense second app: `app/invoicedesk.html` (layouts
+  `original`, `shuffled`, `stop_ambiguous`), its own `agent.py` /
+  `checker.py` / `run_protocol.py` (chunked 5-element scan + zoom crops +
+  confirm-before-act), and `evidence/` from the final two runs. Run it the
+  same way: `cd invoicedesk && python3 run_protocol.py`.
 
 Reused (not in this repo):
 
@@ -194,12 +204,16 @@ case, iteration history and limits in [RESULTS.md](RESULTS.md).
 
 ## Honest limits
 
-- One fictional app, clean high-contrast UI, 5 interactive elements. Dense
-  real-world UIs are untested and would likely degrade grounding.
+- Two fictional apps: clean 5-element ExpenseDesk and dense 20-element
+  InvoiceDesk (2/2 + 1/1, but ~2.4–3.5 min/run). Both are fictional,
+  high-contrast, single-screen forms; scrolling/popup/small-text real-world
+  UIs remain untested. Badging all 20 dense elements at once scored 0/2 —
+  the chunked scan + confirm-before-act in `invoicedesk/agent.py` is what
+  makes the dense case work, at a latency cost.
 - The plan is deterministic; VisionPsy2 is the perception layer
   (count/stop, grounding, verify), not a free-form planner — attempts 1–2 in
   RESULTS.md show why at 850M scale.
-- Latency ~8–9 s/step on this CPU VM. The demo video is an honest time-lapse
+- Latency ~5–10 s/model call on this CPU VM. The demo video is an honest time-lapse
   of real step screenshots with real times stated.
 
 ## Attribution and licence
