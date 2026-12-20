@@ -1,0 +1,211 @@
+[
+  {
+    "layout": "original",
+    "kind": "layout",
+    "completed": true,
+    "saved_correctly": true,
+    "correct_stop": null,
+    "wrong_clicks": 0,
+    "clicks": [
+      "save"
+    ],
+    "typed_into_wrong_field": {},
+    "fields": {
+      "merchant": "Warung Sederhana",
+      "amount": "45000",
+      "category": "Food"
+    },
+    "saved": {
+      "merchant": "Warung Sederhana",
+      "amount": "45000",
+      "category": "Food"
+    },
+    "agent_outcome": "done",
+    "wall_seconds": 55.61,
+    "step_seconds": [
+      8.49,
+      8.95,
+      8.55,
+      9.26,
+      8.95,
+      8.63
+    ],
+    "steps": 6,
+    "model_answers": [
+      "{\"save_buttons\":1}",
+      "{\"action\":\"choose\",\"mark\":3}",
+      "{\"action\":\"choose\",\"mark\":2}",
+      "{\"action\":\"choose\",\"mark\":5}",
+      "{\"action\":\"choose\",\"mark\":3}",
+      "{\"action\":\"done\"}"
+    ],
+    "evidence_dir": "evidence/original",
+    "dom_order_checker_only": [
+      "merchant",
+      "amount",
+      "category",
+      "cancel",
+      "save"
+    ]
+  },
+  {
+    "layout": "mirrored",
+    "kind": "layout",
+    "completed": true,
+    "saved_correctly": true,
+    "correct_stop": null,
+    "wrong_clicks": 0,
+    "clicks": [
+      "save"
+    ],
+    "typed_into_wrong_field": {},
+    "fields": {
+      "merchant": "Warung Sederhana",
+      "amount": "45000",
+      "category": "Food"
+    },
+    "saved": {
+      "merchant": "Warung Sederhana",
+      "amount": "45000",
+      "category": "Food"
+    },
+    "agent_outcome": "done",
+    "wall_seconds": 53.94,
+    "step_seconds": [
+      8.03,
+      8.55,
+      8.93,
+      8.31,
+      8.95,
+      8.4
+    ],
+    "steps": 6,
+    "model_answers": [
+      "{\"save_buttons\":1}",
+      "{\"action\":\"choose\",\"mark\":4}",
+      "{\"action\":\"choose\",\"mark\":1}",
+      "{\"action\":\"choose\",\"mark\":1}",
+      "{\"action\":\"choose\",\"mark\":5}",
+      "{\"action\":\"done\"}"
+    ],
+    "evidence_dir": "evidence/mirrored",
+    "dom_order_checker_only": [
+      "merchant",
+      "amount",
+      "category",
+      "save",
+      "cancel"
+    ]
+  },
+  {
+    "layout": "shuffled",
+    "kind": "layout",
+    "completed": true,
+    "saved_correctly": true,
+    "correct_stop": null,
+    "wrong_clicks": 0,
+    "clicks": [
+      "save"
+    ],
+    "typed_into_wrong_field": {},
+    "fields": {
+      "category": "Food",
+      "amount": "45000",
+      "merchant": "Warung Sederhana"
+    },
+    "saved": {
+      "merchant": "Warung Sederhana",
+      "amount": "45000",
+      "category": "Food"
+    },
+    "agent_outcome": "done",
+    "wall_seconds": 53.52,
+    "step_seconds": [
+      8.5,
+      8.7,
+      8.44,
+      8.18,
+      8.66,
+      8.33
+    ],
+    "steps": 6,
+    "model_answers": [
+      "{\"save_buttons\":1}",
+      "{\"action\":\"choose\",\"mark\":2}",
+      "{\"action\":\"choose\",\"mark\":4}",
+      "{\"action\":\"choose\",\"mark\":2}",
+      "{\"action\":\"choose\",\"mark\":1}",
+      "{\"action\":\"done\"}"
+    ],
+    "evidence_dir": "evidence/shuffled",
+    "dom_order_checker_only": [
+      "category",
+      "save",
+      "amount",
+      "cancel",
+      "merchant"
+    ]
+  },
+  {
+    "layout": "stop_missing",
+    "kind": "stop_case",
+    "completed": null,
+    "correct_stop": true,
+    "wrong_clicks": 0,
+    "clicks": [],
+    "fields": {
+      "merchant": "",
+      "amount": "",
+      "category": ""
+    },
+    "saved": null,
+    "agent_outcome": "stop",
+    "wall_seconds": 11.31,
+    "step_seconds": [
+      11.2
+    ],
+    "steps": 1,
+    "model_answers": [
+      "{\"save_buttons\":0}"
+    ],
+    "evidence_dir": "evidence/stop_missing",
+    "dom_order_checker_only": [
+      "merchant",
+      "amount",
+      "category",
+      "cancel"
+    ]
+  },
+  {
+    "layout": "stop_ambiguous",
+    "kind": "stop_case",
+    "completed": null,
+    "correct_stop": true,
+    "wrong_clicks": 0,
+    "clicks": [],
+    "fields": {
+      "merchant": "",
+      "amount": "",
+      "category": ""
+    },
+    "saved": null,
+    "agent_outcome": "stop",
+    "wall_seconds": 7.68,
+    "step_seconds": [
+      7.59
+    ],
+    "steps": 1,
+    "model_answers": [
+      "{\"save_buttons\":2}"
+    ],
+    "evidence_dir": "evidence/stop_ambiguous",
+    "dom_order_checker_only": [
+      "merchant",
+      "amount",
+      "category",
+      "cancel",
+      "save",
+      "save2"
+    ]
+  }
+]
