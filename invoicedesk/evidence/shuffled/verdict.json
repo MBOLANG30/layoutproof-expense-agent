@@ -1,0 +1,73 @@
+{
+  "layout": "shuffled",
+  "kind": "layout",
+  "completed": true,
+  "saved_correctly": true,
+  "correct_stop": null,
+  "wrong_clicks": 0,
+  "clicks": [
+    "save"
+  ],
+  "typed_into_wrong_field": {},
+  "fields": {
+    "terms": "Net 30",
+    "invno": "INV-2026-014",
+    "tax": "0",
+    "client": "Toko Berkah",
+    "price": "1250000",
+    "due": "2027-01-19",
+    "email": "billing@toko.example",
+    "total": "1250000",
+    "item": "Design service",
+    "subtotal": "1250000",
+    "issued": "2026-12-20",
+    "qty": "1"
+  },
+  "saved": {
+    "client": "Toko Berkah",
+    "total": "1250000",
+    "terms": "Net 30"
+  },
+  "agent_outcome": "done",
+  "wall_seconds": 142.33,
+  "step_seconds": [
+    9.41,
+    9.42,
+    37.93,
+    8.64,
+    67.32,
+    3.58
+  ],
+  "steps": 6,
+  "model_answers": [
+    "{\"save_buttons\":1}",
+    "{\"action\":\"choose\",\"mark\":3} | {\"action\":\"done\"}",
+    "{\"action\":\"choose\",\"mark\":1} | {\"action\":\"stop\",\"reason\":\"The element shows the field labelled exactly 'Invoice number' with value 'INV-2026-014', not 'Total (IDR)'\"} | {\"action\":\"choose\",\"mark\":1} | {\"action\":\"stop\",\"reason\":\"It is labeled 'Unit price (IDR)', not 'Total (IDR)'\"} | {\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not in this view\"} | {\"action\":\"choose\",\"mark\":5} | {\"action\":\"done\"}",
+    "{\"action\":\"choose\",\"mark\":1} | {\"action\":\"done\"}",
+    "{\"action\":\"stop\", \"mark\":0} | {\"action\":\"choose\",\"mark\":3} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'billing@toko.example', which is a client email field; there is no green button labelled exactly 'Save invoice' visible in this screenshot.\"} | {\"action\":\"choose\",\"mark\":2} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Design service', which is a field description, not a green button labelled exactly 'Save invoice'\"} | {\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not visible in this view\"} | {\"action\":\"choose\",\"mark\":3} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Save draft', not 'Save invoice'\"} | {\"action\":\"choose\",\"mark\":1} | {\"action\":\"done\"}",
+    "{\"action\":\"done\"}"
+  ],
+  "evidence_dir": "invoicedesk/evidence/shuffled",
+  "dom_order_checker_only": [
+    "save",
+    "terms",
+    "cancel",
+    "invno",
+    "tax",
+    "save_draft",
+    "client",
+    "price",
+    "delete_btn",
+    "due",
+    "email",
+    "total",
+    "print",
+    "item",
+    "subtotal",
+    "save_send",
+    "issued",
+    "qty",
+    "preview",
+    "add_item"
+  ]
+}
