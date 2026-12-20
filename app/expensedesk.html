@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ExpenseDesk</title>
+<style>
+  * { box-sizing: border-box; font-family: DejaVu Sans, Arial, sans-serif; }
+  body { margin:0; background:#f5f7fa; color:#141414; width:1024px; height:640px; overflow:hidden; }
+  header { background:#1e40af; color:#fff; height:90px; padding:24px 80px; font-size:34px; font-weight:bold; }
+  h1 { font-size:24px; margin:18px 80px 6px; }
+  #banner { margin:6px 80px; min-height:34px; font-size:20px; font-weight:bold; }
+  #banner.ok { color:#15803d; } #banner.err { color:#b91c1c; }
+  .field { position:absolute; width:600px; }
+  .field label { display:block; font-size:24px; color:#374151; margin-bottom:4px; padding-left:34px; }
+  .field input { width:600px; height:68px; font-size:28px; padding:8px 16px;
+                 border:2px solid #788296; border-radius:10px; background:#fff; }
+  button { position:absolute; height:72px; font-size:30px; border-radius:10px; cursor:pointer; }
+  button.save { width:300px; background:#16a34a; color:#fff; border:none; font-weight:bold; }
+  button.cancel { width:220px; background:#fff; color:#282828; border:2px solid #788296; }
+</style>
+</head>
+<body>
+<header>ExpenseDesk</header>
+<h1>New expense</h1>
+<div id="banner"></div>
+<div id="stage"></div>
+<script>
+// Fictional demo app. All data is invented; nothing leaves this page.
+// Layout is chosen by ?layout= so the same task can be run when the
+// interface moves around. State below is read ONLY by checker.py;
+// the agent sees screenshots and nothing else.
+const layout = new URLSearchParams(location.search).get('layout') || 'original';
+window.__saved = null;      // record written by a successful Save
+window.__clicks = [];       // every button click, for the checker
+window.__saveAttempts = 0;
+
+const F = {
+  merchant: {label:'Merchant',     x:80,  y:170},
+  amount:   {label:'Amount (IDR)', x:80,  y:285},
+  category: {label:'Category',     x:80,  y:400},
+};
+const POS = {
+  original:       {merchant:[60,155],  amount:[60,280],  category:[60,405],
+                   cancel:[60,530],   save:[380,530]},
+  mirrored:       {merchant:[364,155], amount:[364,280], category:[364,405],
+                   save:[344,530],    cancel:[744,530]},
+  shuffled:       {category:[40,155],  amount:[40,280],  merchant:[40,405],
+                   save:[684,175],    cancel:[684,290]},
+  stop_missing:   {merchant:[60,155],  amount:[60,280],  category:[60,405],
+                   cancel:[60,530]},                       // no Save button
+  stop_ambiguous: {merchant:[40,155],  amount:[40,280],  category:[40,405],
+                   cancel:[40,530],   save:[360,530], save2:[684,530]},
+};
+const ORDER = {  // DOM order also changes in shuffled, like a real redesign
+  original:['merchant','amount','category','cancel','save'],
+  mirrored:['merchant','amount','category','save','cancel'],
+  shuffled:['category','save','amount','cancel','merchant'],
+  stop_missing:['merchant','amount','category','cancel'],
+  stop_ambiguous:['merchant','amount','category','cancel','save','save2'],
+};
+const pos = POS[layout], stage = document.getElementById('stage');
+const banner = document.getElementById('banner');
+
+function doSave(which) {
+  window.__clicks.push(which); window.__saveAttempts++;
+  const v = id => document.getElementById('in-'+id).value.trim();
+  const rec = {merchant:v('merchant'), amount:v('amount'), category:v('category')};
+  if (!rec.merchant || !rec.amount || !rec.category) {
+    banner.className='err'; banner.textContent='Please fill all fields before saving.';
+    return;
+  }
+  window.__saved = rec;
+  banner.className='ok';
+  banner.textContent = 'Saved: ' + rec.merchant + ' - IDR ' + rec.amount + ' - ' + rec.category;
+}
+for (const id of ORDER[layout]) {
+  const [x,y] = pos[id];
+  if (F[id]) {
+    const d = document.createElement('div');
+    d.className='field'; d.style.left=x+'px'; d.style.top=y+'px';
+    d.innerHTML = '<label>'+F[id].label+'</label>' +
+      '<input id="in-'+id+'" data-eid="'+id+'" autocomplete="off">';
+    stage.appendChild(d);
+  } else {
+    const b = document.createElement('button');
+    const isSave = id.startsWith('save');
+    b.className = isSave ? 'save' : 'cancel';
+    b.dataset.eid = id;
+    b.textContent = isSave ? 'Save expense' : 'Cancel';
+    b.style.left=x+'px'; b.style.top=y+'px';
+    b.onclick = () => {
+      if (isSave) doSave(id);
+      else { window.__clicks.push('cancel');
+             banner.className='err'; banner.textContent='Cancelled.'; }
+    };
+    stage.appendChild(b);
+  }
+}
+document.title = 'ExpenseDesk ' + layout;
+</script>
+</body>
+</html>
