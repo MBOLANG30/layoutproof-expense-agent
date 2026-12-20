@@ -1,0 +1,49 @@
+{
+  "layout": "shuffled",
+  "kind": "layout",
+  "completed": true,
+  "saved_correctly": true,
+  "correct_stop": null,
+  "wrong_clicks": 0,
+  "clicks": [
+    "save"
+  ],
+  "typed_into_wrong_field": {},
+  "fields": {
+    "category": "Food",
+    "amount": "45000",
+    "merchant": "Warung Sederhana"
+  },
+  "saved": {
+    "merchant": "Warung Sederhana",
+    "amount": "45000",
+    "category": "Food"
+  },
+  "agent_outcome": "done",
+  "wall_seconds": 54.24,
+  "step_seconds": [
+    8.23,
+    8.39,
+    8.14,
+    9.16,
+    9.14,
+    8.52
+  ],
+  "steps": 6,
+  "model_answers": [
+    "{\"save_buttons\":1}",
+    "{\"action\":\"choose\",\"mark\":2}",
+    "{\"action\":\"choose\",\"mark\":4}",
+    "{\"action\":\"choose\",\"mark\":2}",
+    "{\"action\":\"choose\",\"mark\":1}",
+    "{\"action\":\"done\"}"
+  ],
+  "evidence_dir": "evidence/shuffled",
+  "dom_order_checker_only": [
+    "category",
+    "save",
+    "amount",
+    "cancel",
+    "merchant"
+  ]
+}
