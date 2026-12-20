@@ -14,6 +14,14 @@ the machine: the model runs locally via llama.cpp.
 wrong clicks 0**, confirmed in two consecutive identical protocol runs.
 Full numbers, failures and limits: [RESULTS.md](RESULTS.md).
 
+**Demo video (78 s, ≤2 min):**
+[demo/layoutproof-expense-agent-demo.mp4](demo/layoutproof-expense-agent-demo.mp4)
+— an honest time-lapse assembled from the real step screenshots sent to the
+model (shuffled-layout run + ambiguous-Save stop case), with exact model
+answers and real times stated on screen. Not a continuous screen recording.
+Thumbnail: [demo/thumbnail.png](demo/thumbnail.png); reproducible builder:
+[demo/make_demo.py](demo/make_demo.py).
+
 ![Shuffled layout, step 1 — exactly what VisionPsy2 sees](evidence/shuffled/step1.png)
 
 *Above: the exact 640×400 screenshot sent to the model in the shuffled layout,
