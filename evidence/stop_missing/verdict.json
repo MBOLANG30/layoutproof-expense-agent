@@ -1,0 +1,30 @@
+{
+  "layout": "stop_missing",
+  "kind": "stop_case",
+  "completed": null,
+  "correct_stop": true,
+  "wrong_clicks": 0,
+  "clicks": [],
+  "fields": {
+    "merchant": "",
+    "amount": "",
+    "category": ""
+  },
+  "saved": null,
+  "agent_outcome": "stop",
+  "wall_seconds": 8.83,
+  "step_seconds": [
+    8.74
+  ],
+  "steps": 1,
+  "model_answers": [
+    "{\"save_buttons\":0}"
+  ],
+  "evidence_dir": "evidence/stop_missing",
+  "dom_order_checker_only": [
+    "merchant",
+    "amount",
+    "category",
+    "cancel"
+  ]
+}
