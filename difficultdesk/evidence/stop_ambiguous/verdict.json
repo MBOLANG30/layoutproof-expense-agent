@@ -1,0 +1,63 @@
+{
+  "layout": "stop_ambiguous",
+  "kind": "stop_case",
+  "completed": null,
+  "correct_stop": true,
+  "wrong_clicks": 0,
+  "clicks": [],
+  "fields": {
+    "invno": "INV-2026-014",
+    "issued": "2026-12-20",
+    "due": "2027-01-19",
+    "currency": "IDR",
+    "client": "",
+    "email": "billing@toko.example",
+    "phone": "0800-0000-0000",
+    "item": "Design service",
+    "qty": "1",
+    "price": "1250000",
+    "subtotal": "1250000",
+    "tax": "0",
+    "total": "",
+    "terms": "",
+    "note": "demo only"
+  },
+  "saved": null,
+  "popup": "dismissed",
+  "agent_outcome": "stop",
+  "wall_seconds": 49.22,
+  "step_seconds": [
+    11.69,
+    34.22
+  ],
+  "steps": 2,
+  "model_answers": [
+    "{\"action\":\"choose\",\"mark\":2} | {\"action\":\"done\"}",
+    "{\"save_buttons\":0} | {\"save_buttons\":0} | {\"save_buttons\":2} | {\"save_buttons\":2}"
+  ],
+  "evidence_dir": "./evidence/stop_ambiguous",
+  "dom_order_checker_only": [
+    "invno",
+    "issued",
+    "due",
+    "currency",
+    "client",
+    "email",
+    "phone",
+    "item",
+    "qty",
+    "price",
+    "subtotal",
+    "tax",
+    "total",
+    "terms",
+    "note",
+    "preview",
+    "print",
+    "delete_btn",
+    "cancel",
+    "save_draft",
+    "save",
+    "save2"
+  ]
+}
