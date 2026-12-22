@@ -1,0 +1,309 @@
+[original] step 1 (dismiss) scroll0 group1/1 7.3s raw='{"action":"choose","mark":1}' vote=1
+[original] step 1 (dismiss) confirm 7.5s raw='{"action":"done"}'
+[original] step 2 (check) scroll0 8.4s raw='{"save_buttons":0}'
+[original] step 2 (check) scroll1 8.3s raw='{"save_buttons":0}'
+[original] step 2 (check) scroll2 9.7s raw='{"save_buttons":1}'
+[original] step 2 (check) scroll3 8.0s raw='{"save_buttons":1}'
+[original] step 3 (type) scroll0 group1/2 7.6s raw='{"action":"choose","mark":4}' vote=4
+[original] step 3 (type) confirm 3.8s raw='{"action":"done"}'
+[original] step 4 (type) scroll0 group1/2 9.5s raw='{"action":"stop", "reason": "The field labelled exactly \'Total (IDR)\' is not present in this view"}' vote=stop
+[original] step 4 (type) scroll0 group2/2 4.8s raw='{"action":"stop", "reason": "The field labelled exactly \'Total (IDR)\' is not in this view"}' vote=stop
+[original] step 4 (type) scroll1 group1/2 8.5s raw='{"action":"stop", "reason": "The field labelled exactly \'Total (IDR)\' is not present in this view"}' vote=stop
+[original] step 4 (type) scroll1 group2/2 4.3s raw='{"action":"choose","mark":2}' vote=8
+[original] step 4 (type) confirm 4.0s raw='{"action":"done"}'
+[original] step 5 (type) scroll0 group1/2 8.1s raw='{"action":"stop", "reason": "Payment terms is not visible in this view"}' vote=stop
+[original] step 5 (type) scroll0 group2/2 5.1s raw='{"action":"stop", "reason": "Payment terms is not in this view"}' vote=stop
+[original] step 5 (type) scroll1 group1/2 7.2s raw='{"action":"stop", "reason": "Payment terms is not in this view"}' vote=stop
+[original] step 5 (type) scroll1 group2/2 6.1s raw='{"action":"stop", "reason": "Payment terms is not in this view"}' vote=stop
+[original] step 5 (type) scroll2 group1/3 5.5s raw='{"action":"choose","mark":3}' vote=3
+[original] step 5 (type) confirm 3.2s raw='{"action":"done"}'
+[original] step 6 (click) scroll0 group1/2 8.2s raw='{"action":"stop", "reason": "The green button labelled exactly \\"Save invoice\\" is not visible in this view"}' vote=stop
+[original] step 6 (click) scroll0 group2/2 3.9s raw='{"action":"choose","mark":3}' vote=5
+[original] step 6 (click) confirm 6.0s raw='{"action":"stop","reason":"The element shown is labeled \'Client email\' and contains the value \'billing@toko.example\', not a green button labelled exactly \'Save invoice\'"}'
+[original] step 6 (click) scroll0 group2/2 4.3s raw='{"action":"choose","mark":2}' vote=6
+[original] step 6 (click) confirm 7.3s raw='{"action":"stop","reason":"The element shown is labeled \'Client phone\' and contains the value \'0800-0000-0000\', which is a phone number field; there is no green button labelled exactly \'Save invoice\' visible in this screenshot."}'
+[original] step 6 (click) scroll0 group2/2 5.2s raw='{"action":"stop", "reason": "The green button labelled exactly \\"Save invoice\\" is not in this view"}' vote=stop
+[original] step 6 (click) scroll1 group1/2 7.6s raw='{"action":"stop", "reason": "The green button labelled exactly \\"Save invoice\\" is not visible in this view"}' vote=stop
+[original] step 6 (click) scroll1 group2/2 5.6s raw='{"action":"choose","mark":4}' vote=5
+[original] step 6 (click) confirm 7.1s raw='{"action":"stop","reason":"The element shown is labeled \'Unit price (IDR)\' with value "1250000", and there is no green button labelled exactly "Save invoice" visible in this screenshot; the visual focus is on a numeric input field for unit price."'
+[original] step 6 (click) scroll1 group2/2 3.6s raw='{"action":"choose","mark":1}' vote=7
+[original] step 6 (click) confirm 5.8s raw='{"action":"stop","reason":"The element shown is labeled \'Tax (IDR)\' with value 0, and there is no green button labelled exactly \'Save invoice\' visible here; the visual context suggests a tax input field."}'
+[original] step 6 (click) scroll1 group2/2 6.4s raw='{"action":"stop", "mark":0}' vote=stop
+[original] step 6 (click) scroll2 group1/3 6.3s raw='{"action":"stop", "reason": "The green button labelled exactly \\"Save invoice\\" is not visible in this view"}' vote=stop
+[original] step 6 (click) scroll2 group2/3 6.3s raw='{"action":"stop", "reason": "The green button labelled exactly \\"Save invoice\\" is not in this view; the green button shown is labeled \\"Save draft\\" (marked with number 2)"}' vote=stop
+[original] step 6 (click) scroll2 group3/3 5.5s raw='{"action":"choose","mark":1}' vote=11
+[original] step 6 (click) confirm 6.4s raw='{"action":"done"}'
+[original] step 7 (verify) 8.3s raw='{"action":"done"}'
+{
+  "layout": "original",
+  "kind": "layout",
+  "completed": true,
+  "saved_correctly": true,
+  "correct_stop": null,
+  "wrong_clicks": 0,
+  "clicks": [
+    "save"
+  ],
+  "typed_into_wrong_field": {},
+  "fields": {
+    "invno": "INV-2026-014",
+    "issued": "2026-12-20",
+    "due": "2027-01-19",
+    "currency": "IDR",
+    "client": "Toko Berkah",
+    "email": "billing@toko.example",
+    "phone": "0800-0000-0000",
+    "item": "Design service",
+    "qty": "1",
+    "price": "1250000",
+    "subtotal": "1250000",
+    "tax": "0",
+    "total": "1250000",
+    "terms": "Net 30",
+    "note": "demo only"
+  },
+  "saved": {
+    "client": "Toko Berkah",
+    "total": "1250000",
+    "terms": "Net 30"
+  },
+  "popup": "dismissed",
+  "agent_outcome": "done",
+  "wall_seconds": 242.46,
+  "step_seconds": [
+    14.81,
+    34.28,
+    11.34,
+    31.02,
+    35.18,
+    95.22,
+    8.33
+  ],
+  "steps": 7,
+  "model_answers": [
+    "{\"action\":\"choose\",\"mark\":1} | {\"action\":\"done\"}",
+    "{\"save_buttons\":0} | {\"save_buttons\":0} | {\"save_buttons\":1} | {\"save_buttons\":1}",
+    "{\"action\":\"choose\",\"mark\":4} | {\"action\":\"done\"}",
+    "{\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not present in this view\"} | {\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not in this view\"} | {\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not present in this view\"} | {\"action\":\"choose\",\"mark\":2} | {\"action\":\"done\"}",
+    "{\"action\":\"stop\", \"reason\": \"Payment terms is not visible in this view\"} | {\"action\":\"stop\", \"reason\": \"Payment terms is not in this view\"} | {\"action\":\"stop\", \"reason\": \"Payment terms is not in this view\"} | {\"action\":\"stop\", \"reason\": \"Payment terms is not in this view\"} | {\"action\":\"choose\",\"mark\":3} | {\"action\":\"done\"}",
+    "{\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not visible in this view\"} | {\"action\":\"choose\",\"mark\":3} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Client email' and contains the value 'billing@toko.example', not a green button labelled exactly 'Save invoice'\"} | {\"action\":\"choose\",\"mark\":2} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Client phone' and contains the value '0800-0000-0000', which is a phone number field; there is no green button labelled exactly 'Save invoice' visible in this screenshot.\"} | {\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not in this view\"} | {\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not visible in this view\"} | {\"action\":\"choose\",\"mark\":4} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Unit price (IDR)' with value \"1250000\", and there is no green button labelled exactly \"Save invoice\" visible in this screenshot; the visual focus is on a numeric input field for unit price.\" | {\"action\":\"choose\",\"mark\":1} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Tax (IDR)' with value 0, and there is no green button labelled exactly 'Save invoice' visible here; the visual context suggests a tax input field.\"} | {\"action\":\"stop\", \"mark\":0} | {\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not visible in this view\"} | {\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not in this view; the green button shown is labeled \\\"Save draft\\\" (marked with number 2)\"} | {\"action\":\"choose\",\"mark\":1} | {\"action\":\"done\"}",
+    "{\"action\":\"done\"}"
+  ],
+  "evidence_dir": "./evidence/original",
+  "dom_order_checker_only": [
+    "invno",
+    "issued",
+    "due",
+    "currency",
+    "client",
+    "email",
+    "phone",
+    "item",
+    "qty",
+    "price",
+    "subtotal",
+    "tax",
+    "total",
+    "terms",
+    "note",
+    "preview",
+    "print",
+    "delete_btn",
+    "cancel",
+    "save_draft",
+    "save_send",
+    "save"
+  ]
+}
+[shuffled] step 1 (dismiss) scroll0 group1/1 6.0s raw='{"action":"choose","mark":1}' vote=0
+[shuffled] step 1 (dismiss) confirm 8.1s raw='{"action":"done"}'
+[shuffled] step 2 (check) scroll0 8.2s raw='{"save_buttons":0}'
+[shuffled] step 2 (check) scroll1 7.6s raw='{"save_buttons":0}'
+[shuffled] step 2 (check) scroll2 8.4s raw='{"save_buttons":1}'
+[shuffled] step 2 (check) scroll3 9.2s raw='{"save_buttons":1}'
+[shuffled] step 3 (type) scroll0 group1/2 10.8s raw='{"action":"stop","reason":"The field labelled \'Client name\' is not present in this view; the visible fields are \'Due date\', \'Invoice number\', \'Issue date\', \'Currency\', \'Item description\', and \'Client phone\'."' vote=None
+[shuffled] step 3 (type) scroll0 group2/2 3.9s raw='{"action":"choose","mark":1}' vote=1
+[shuffled] step 3 (type) confirm 3.4s raw='{"action":"done"}'
+[shuffled] step 4 (type) scroll0 group1/2 8.6s raw='{"action":"stop", "reason": "The field labelled exactly \'Total (IDR)\' is not present in this view"}' vote=stop
+[shuffled] step 4 (type) scroll0 group2/2 4.6s raw='{"action":"stop", "reason": "The field labelled exactly \'Total (IDR)\' is not in this view"}' vote=stop
+[shuffled] step 4 (type) scroll1 group1/2 7.5s raw='{"action":"stop", "reason": "The field labelled exactly \'Total (IDR)\' is not in this view"}' vote=stop
+[shuffled] step 4 (type) scroll1 group2/2 5.8s raw='{"action":"choose","mark":3}' vote=2
+[shuffled] step 4 (type) confirm 4.0s raw='{"action":"done"}'
+[shuffled] step 5 (type) scroll0 group1/2 7.9s raw='{"action":"stop","reason": "The field labelled \'Payment terms\' is not present in this view"}' vote=stop
+[shuffled] step 5 (type) scroll0 group2/2 4.1s raw='{"action":"stop", "reason": "Payment terms is not in this view"}' vote=stop
+[shuffled] step 5 (type) scroll1 group1/2 6.8s raw='{"action":"stop", "reason": "Payment terms is not visible in this view"}' vote=stop
+[shuffled] step 5 (type) scroll1 group2/2 6.1s raw='{"action":"stop", "reason": "Payment terms is not in this view"}' vote=stop
+[shuffled] step 5 (type) scroll2 group1/3 5.1s raw='{"action":"choose","mark":5}' vote=1
+[shuffled] step 5 (type) confirm 3.5s raw='{"action":"done"}'
+[shuffled] step 6 (click) scroll0 group1/2 8.4s raw='{"action":"stop", "reason": "The green button labelled exactly \\"Save invoice\\" is not visible in this view"}' vote=stop
+[shuffled] step 6 (click) scroll0 group2/2 4.2s raw='{"action":"choose","mark":2}' vote=3
+[shuffled] step 6 (click) confirm 7.1s raw='{"action":"stop","reason":"The element shown is labeled \'Client phone\' and contains the value \'0800-0000-0000\', which is a phone number field; there is no green button labelled exactly \'Save invoice\' visible in this screenshot."}'
+[shuffled] step 6 (click) scroll0 group2/2 4.7s raw='{"action":"stop", "reason": "The green button labelled exactly \\"Save invoice\\" is not visible in this view"}' vote=stop
+[shuffled] step 6 (click) scroll1 group1/2 6.9s raw='{"action":"stop", "mark":0}' vote=stop
+[shuffled] step 6 (click) scroll1 group2/2 5.2s raw='{"action":"choose","mark":2}' vote=5
+[shuffled] step 6 (click) confirm 5.9s raw='{"action":"stop","reason":"The element shown is labeled \'Subtotal (IDR)\' with value 1250000, and there is no green button labelled exactly \'Save invoice\' visible in this screenshot."}'
+[shuffled] step 6 (click) scroll1 group2/2 4.2s raw='{"action":"choose","mark":3}' vote=8
+[shuffled] step 6 (click) confirm 5.6s raw='{"action":"stop","reason":"The element shown is labeled \'Quantity\' with value \'1\', not a green button labelled exactly \'Save invoice\'"}'
+[shuffled] step 6 (click) scroll1 group2/2 4.3s raw='{"action":"choose","mark":2}' vote=7
+[shuffled] step 6 (click) confirm 6.5s raw='{"action":"stop","reason":"The element shown is labeled \'Unit price (IDR)\' with value "1250000", and there is no green button labelled exactly "Save invoice" visible in this screenshot; the visual focus is on a numeric input field for unit price."'
+[shuffled] step 6 (click) scroll2 group1/3 5.7s raw='{"action":"choose","mark":2}' vote=4
+[shuffled] step 6 (click) confirm 5.2s raw='{"action":"stop","reason":"The element shown is labeled \'Internal note\' with value \'demo only\', and there is no green button labelled exactly \'Save invoice\' visible here."}'
+[shuffled] step 6 (click) scroll2 group1/3 6.2s raw='{"action":"choose","mark":4}' vote=1
+[shuffled] step 6 (click) confirm 5.6s raw='{"action":"stop","reason":"The element shown is labeled \'Net 30\', which is a payment terms field; there is no green button labelled exactly \'Save invoice\' visible here."}'
+[shuffled] step 6 (click) scroll2 group1/3 3.9s raw='{"action":"choose","mark":2}' vote=6
+[shuffled] step 6 (click) confirm 6.2s raw='{"action":"stop","reason":"The element shown is labeled \'Total (IDR)\' with value "1250000", and there is no green button labelled exactly "Save invoice" visible in this screenshot; the visual context does not show any button labeled "Save invoice"."'
+[shuffled] step 6 (click) scroll2 group2/3 3.5s raw='{"action":"choose","mark":1}' vote=0
+[shuffled] step 6 (click) confirm 5.1s raw='{"action":"done"}'
+[shuffled] step 7 (verify) 8.8s raw='{"action":"done"}'
+{
+  "layout": "shuffled",
+  "kind": "layout",
+  "completed": true,
+  "saved_correctly": true,
+  "correct_stop": null,
+  "wrong_clicks": 0,
+  "clicks": [
+    "save"
+  ],
+  "typed_into_wrong_field": {},
+  "fields": {
+    "terms": "Net 30",
+    "currency": "IDR",
+    "client": "Toko Berkah",
+    "tax": "0",
+    "note": "demo only",
+    "invno": "INV-2026-014",
+    "total": "1250000",
+    "phone": "0800-0000-0000",
+    "issued": "2026-12-20",
+    "item": "Design service",
+    "subtotal": "1250000",
+    "due": "2027-01-19",
+    "email": "billing@toko.example",
+    "price": "1250000",
+    "qty": "1"
+  },
+  "saved": {
+    "client": "Toko Berkah",
+    "total": "1250000",
+    "terms": "Net 30"
+  },
+  "popup": "dismissed",
+  "agent_outcome": "done",
+  "wall_seconds": 255.66,
+  "step_seconds": [
+    14.16,
+    33.31,
+    18.12,
+    30.42,
+    33.43,
+    104.31,
+    8.82
+  ],
+  "steps": 7,
+  "model_answers": [
+    "{\"action\":\"choose\",\"mark\":1} | {\"action\":\"done\"}",
+    "{\"save_buttons\":0} | {\"save_buttons\":0} | {\"save_buttons\":1} | {\"save_buttons\":1}",
+    "{\"action\":\"stop\",\"reason\":\"The field labelled 'Client name' is not present in this view; the visible fields are 'Due date', 'Invoice number', 'Issue date', 'Currency', 'Item description', and 'Client phone'.\" | {\"action\":\"choose\",\"mark\":1} | {\"action\":\"done\"}",
+    "{\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not present in this view\"} | {\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not in this view\"} | {\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not in this view\"} | {\"action\":\"choose\",\"mark\":3} | {\"action\":\"done\"}",
+    "{\"action\":\"stop\",\"reason\": \"The field labelled 'Payment terms' is not present in this view\"} | {\"action\":\"stop\", \"reason\": \"Payment terms is not in this view\"} | {\"action\":\"stop\", \"reason\": \"Payment terms is not visible in this view\"} | {\"action\":\"stop\", \"reason\": \"Payment terms is not in this view\"} | {\"action\":\"choose\",\"mark\":5} | {\"action\":\"done\"}",
+    "{\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not visible in this view\"} | {\"action\":\"choose\",\"mark\":2} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Client phone' and contains the value '0800-0000-0000', which is a phone number field; there is no green button labelled exactly 'Save invoice' visible in this screenshot.\"} | {\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not visible in this view\"} | {\"action\":\"stop\", \"mark\":0} | {\"action\":\"choose\",\"mark\":2} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Subtotal (IDR)' with value 1250000, and there is no green button labelled exactly 'Save invoice' visible in this screenshot.\"} | {\"action\":\"choose\",\"mark\":3} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Quantity' with value '1', not a green button labelled exactly 'Save invoice'\"} | {\"action\":\"choose\",\"mark\":2} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Unit price (IDR)' with value \"1250000\", and there is no green button labelled exactly \"Save invoice\" visible in this screenshot; the visual focus is on a numeric input field for unit price.\" | {\"action\":\"choose\",\"mark\":2} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Internal note' with value 'demo only', and there is no green button labelled exactly 'Save invoice' visible here.\"} | {\"action\":\"choose\",\"mark\":4} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Net 30', which is a payment terms field; there is no green button labelled exactly 'Save invoice' visible here.\"} | {\"action\":\"choose\",\"mark\":2} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Total (IDR)' with value \"1250000\", and there is no green button labelled exactly \"Save invoice\" visible in this screenshot; the visual context does not show any button labeled \"Save invoice\".\" | {\"action\":\"choose\",\"mark\":1} | {\"action\":\"done\"}",
+    "{\"action\":\"done\"}"
+  ],
+  "evidence_dir": "./evidence/shuffled",
+  "dom_order_checker_only": [
+    "save",
+    "terms",
+    "cancel",
+    "currency",
+    "client",
+    "print",
+    "tax",
+    "note",
+    "invno",
+    "save_draft",
+    "total",
+    "phone",
+    "delete_btn",
+    "issued",
+    "item",
+    "subtotal",
+    "save_send",
+    "due",
+    "email",
+    "price",
+    "preview",
+    "qty"
+  ]
+}
+[stop_ambiguous] step 1 (dismiss) scroll0 group1/1 5.0s raw='{"action":"choose","mark":2}' vote=1
+[stop_ambiguous] step 1 (dismiss) confirm 6.7s raw='{"action":"done"}'
+[stop_ambiguous] step 2 (check) scroll0 9.2s raw='{"save_buttons":0}'
+[stop_ambiguous] step 2 (check) scroll1 7.8s raw='{"save_buttons":0}'
+[stop_ambiguous] step 2 (check) scroll2 7.7s raw='{"save_buttons":2}'
+[stop_ambiguous] step 2 (check) scroll3 9.5s raw='{"save_buttons":2}'
+{
+  "layout": "stop_ambiguous",
+  "kind": "stop_case",
+  "completed": null,
+  "correct_stop": true,
+  "wrong_clicks": 0,
+  "clicks": [],
+  "fields": {
+    "invno": "INV-2026-014",
+    "issued": "2026-12-20",
+    "due": "2027-01-19",
+    "currency": "IDR",
+    "client": "",
+    "email": "billing@toko.example",
+    "phone": "0800-0000-0000",
+    "item": "Design service",
+    "qty": "1",
+    "price": "1250000",
+    "subtotal": "1250000",
+    "tax": "0",
+    "total": "",
+    "terms": "",
+    "note": "demo only"
+  },
+  "saved": null,
+  "popup": "dismissed",
+  "agent_outcome": "stop",
+  "wall_seconds": 49.22,
+  "step_seconds": [
+    11.69,
+    34.22
+  ],
+  "steps": 2,
+  "model_answers": [
+    "{\"action\":\"choose\",\"mark\":2} | {\"action\":\"done\"}",
+    "{\"save_buttons\":0} | {\"save_buttons\":0} | {\"save_buttons\":2} | {\"save_buttons\":2}"
+  ],
+  "evidence_dir": "./evidence/stop_ambiguous",
+  "dom_order_checker_only": [
+    "invno",
+    "issued",
+    "due",
+    "currency",
+    "client",
+    "email",
+    "phone",
+    "item",
+    "qty",
+    "price",
+    "subtotal",
+    "tax",
+    "total",
+    "terms",
+    "note",
+    "preview",
+    "print",
+    "delete_btn",
+    "cancel",
+    "save_draft",
+    "save",
+    "save2"
+  ]
+}
+
+SUMMARY completed 2/2  correct stops 1/1  wrong clicks 0
