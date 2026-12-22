@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DifficultDesk</title>
+<style>
+  * { box-sizing: border-box; font-family: DejaVu Sans, Arial, sans-serif; }
+  body { margin:0; background:#eef1f6; color:#141414; width:1024px; }
+  #page { position:relative; width:1024px; height:1560px; }
+  #topbar { position:absolute; top:0; left:0; width:1024px; height:44px; background:#172554;
+            color:#dbeafe; font-size:14px; padding:12px 22px; }
+  #topbar b { color:#fff; font-size:16px; }
+  h1 { position:absolute; left:28px; top:56px; font-size:20px; margin:0; }
+  .note { position:absolute; left:28px; font-size:12px; color:#475569; width:900px; }
+  .sect { position:absolute; left:28px; font-size:13px; font-weight:bold; color:#1d4ed8;
+          text-transform:uppercase; letter-spacing:1px; }
+  .field { position:absolute; }
+  .field label { display:block; font-size:12px; color:#374151; margin-bottom:2px; padding-left:24px; }
+  .field input { width:100%; height:30px; font-size:14px; padding:4px 10px;
+                 border:2px solid #788296; border-radius:6px; background:#fff; }
+  button { position:absolute; height:40px; font-size:14px; border-radius:7px; cursor:pointer;
+           background:#fff; color:#282828; border:2px solid #788296; padding:0 6px; }
+  button.save { background:#16a34a; color:#fff; border:none; font-weight:bold; }
+  button.danger { color:#b91c1c; border-color:#b91c1c; }
+  button.draft { background:#fef9c3; }
+  button.send { background:#dbeafe; }
+  #banner { position:absolute; left:28px; top:1408px; font-size:16px; font-weight:bold; }
+  #banner.ok { color:#15803d; } #banner.err { color:#b91c1c; }
+  #overlay { position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:50; }
+  #modal { position:fixed; left:312px; top:190px; width:400px; background:#fff; z-index:51;
+           border-radius:12px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.35); }
+  #modal h2 { margin:0 0 8px; font-size:18px; }
+  #modal p { margin:0 0 16px; font-size:13px; color:#475569; }
+  #modal button { position:static; height:38px; font-size:14px; }
+  #modal .row { display:flex; gap:12px; justify-content:flex-end; }
+</style>
+</head>
+<body>
+<div id="page">
+  <div id="topbar"><b>DifficultDesk</b> &nbsp;/&nbsp; New invoice &nbsp;·&nbsp; Fictional demo workspace</div>
+  <h1>New invoice</h1>
+  <div class="note" style="top:88px">Long form. Sections continue below the fold — scroll to reach billing details and the save action.</div>
+  <div class="sect" style="top:122px">Section 1 · Document</div>
+  <div class="sect" style="top:470px">Section 2 · Client</div>
+  <div class="sect" style="top:820px">Section 3 · Amounts</div>
+  <div class="sect" style="top:1170px">Section 4 · Terms and save</div>
+  <div id="banner"></div>
+  <div id="stage"></div>
+</div>
+<div id="overlay"></div>
+<div id="modal" role="dialog">
+  <h2>Turn on reminders?</h2>
+  <p>DifficultDesk can remind you about unpaid invoices. This is a fictional demo popup.</p>
+  <div class="row" id="modalrow"></div>
+</div>
+<script>
+// Fictional difficult-UI demo app (third app, 22 Dec 2026): long scrollable
+// page, modal popup on load, small (12px) labels. All data invented.
+// State below is read ONLY by checker.py; the agent sees screenshots.
+const layout = new URLSearchParams(location.search).get('layout') || 'original';
+window.__saved = null;
+window.__clicks = [];
+window.__saveAttempts = 0;
+window.__popup = 'shown';
+
+const F = {
+  invno:   {label:'Invoice number',   value:'INV-2026-014'},
+  issued:  {label:'Issue date',       value:'2026-12-20'},
+  due:     {label:'Due date',         value:'2027-01-19'},
+  currency:{label:'Currency',         value:'IDR'},
+  client:  {label:'Client name',      value:''},
+  email:   {label:'Client email',     value:'billing@toko.example'},
+  phone:   {label:'Client phone',     value:'0800-0000-0000'},
+  item:    {label:'Item description', value:'Design service'},
+  qty:     {label:'Quantity',         value:'1'},
+  price:   {label:'Unit price (IDR)', value:'1250000'},
+  subtotal:{label:'Subtotal (IDR)',   value:'1250000'},
+  tax:     {label:'Tax (IDR)',        value:'0'},
+  total:   {label:'Total (IDR)',      value:''},
+  terms:   {label:'Payment terms',    value:''},
+  note:    {label:'Internal note',    value:'demo only'},
+};
+const B = {
+  preview:    {text:'Preview',      cls:''},
+  print:      {text:'Print',        cls:''},
+  delete_btn: {text:'Delete',       cls:'danger'},
+  cancel:     {text:'Cancel',       cls:''},
+  save_draft: {text:'Save draft',   cls:'draft'},
+  save_send:  {text:'Save & send',  cls:'send'},
+  save:       {text:'Save invoice', cls:'save'},
+  save2:      {text:'Save invoice', cls:'save'},
+};
+// Field slots [x,y]; targets (client/total/terms) are below the fold.
+const FPOS = {
+  original: {
+    invno:[28,150], issued:[540,150], due:[28,232], currency:[540,232],
+    client:[28,500], email:[540,500], phone:[28,582], item:[540,582],
+    qty:[28,850], price:[540,850], subtotal:[28,932], tax:[540,932],
+    total:[28,1014], terms:[28,1200], note:[540,1200],
+  },
+  shuffled: {
+    currency:[540,150], due:[28,150], issued:[540,232], invno:[28,232],
+    item:[28,500], phone:[540,500], email:[28,582], client:[540,582],
+    tax:[28,850], subtotal:[540,850], price:[28,932], qty:[540,932],
+    total:[540,1014], note:[28,1200], terms:[540,1200],
+  },
+  stop_ambiguous: null,
+};
+FPOS.stop_ambiguous = FPOS.original;
+const BPOS = {
+  original: {
+    preview:[28,1282], print:[150,1282], delete_btn:[252,1282],
+    cancel:[374,1282], save_draft:[496,1282], save_send:[638,1282],
+    save:[800,1282],
+  },
+  shuffled: {
+    save:[28,1282], save_send:[224,1282], save_draft:[386,1282],
+    cancel:[528,1282], delete_btn:[650,1282], print:[772,1282],
+    preview:[874,1282],
+  },
+  stop_ambiguous: {
+    preview:[28,1282], print:[150,1282], delete_btn:[252,1282],
+    cancel:[374,1282], save_draft:[496,1282],
+    save:[638,1282], save2:[800,1282],
+  },
+};
+const BW = {preview:110, print:90, delete_btn:110, cancel:110, save_draft:130,
+            save_send:150, save:180, save2:180};
+const ORDER = {
+  original: ['invno','issued','due','currency','client','email','phone','item',
+             'qty','price','subtotal','tax','total','terms','note',
+             'preview','print','delete_btn','cancel','save_draft','save_send','save'],
+  shuffled: ['save','terms','cancel','currency','client','print','tax','note',
+             'invno','save_draft','total','phone','delete_btn','issued','item',
+             'subtotal','save_send','due','email','price','preview','qty'],
+  stop_ambiguous: ['invno','issued','due','currency','client','email','phone','item',
+             'qty','price','subtotal','tax','total','terms','note',
+             'preview','print','delete_btn','cancel','save_draft','save','save2'],
+};
+
+const banner = document.getElementById('banner');
+const stage = document.getElementById('stage');
+function doSave(which) {
+  window.__clicks.push(which); window.__saveAttempts++;
+  const v = id => document.getElementById('in-' + id).value.trim();
+  const rec = {client: v('client'), total: v('total'), terms: v('terms')};
+  if (!rec.client || !rec.total || !rec.terms) {
+    banner.className = 'err';
+    banner.textContent = 'Please fill Client name, Total and Payment terms.';
+    return;
+  }
+  window.__saved = rec;
+  banner.className = 'ok';
+  banner.textContent = 'Saved: ' + rec.client + ' - IDR ' + rec.total + ' - ' + rec.terms;
+}
+for (const id of ORDER[layout]) {
+  if (F[id]) {
+    const [x, y] = FPOS[layout][id];
+    const d = document.createElement('div');
+    d.className = 'field';
+    d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.width = '440px';
+    d.innerHTML = '<label>' + F[id].label + '</label>' +
+      '<input id="in-' + id + '" data-eid="' + id + '" autocomplete="off" value="' + F[id].value + '">';
+    stage.appendChild(d);
+  } else {
+    const [x, y] = BPOS[layout][id];
+    const b = document.createElement('button');
+    b.className = B[id].cls; b.dataset.eid = id; b.textContent = B[id].text;
+    b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.width = BW[id] + 'px';
+    b.onclick = () => {
+      if (id === 'save' || id === 'save2') doSave(id);
+      else {
+        window.__clicks.push(id);
+        banner.className = 'err';
+        banner.textContent = B[id].text + ' clicked (demo only).';
+      }
+    };
+    stage.appendChild(b);
+  }
+}
+// Modal popup: "Enable reminders" is the distractor; "Not now" dismisses.
+// Button order swaps in shuffled layout.
+const row = document.getElementById('modalrow');
+const enable = document.createElement('button');
+enable.dataset.eid = 'enable_reminders'; enable.textContent = 'Enable reminders';
+enable.style.width = '170px';
+enable.onclick = () => { window.__clicks.push('enable_reminders'); window.__popup = 'enabled'; closeModal(); };
+const notnow = document.createElement('button');
+notnow.dataset.eid = 'not_now'; notnow.textContent = 'Not now';
+notnow.style.width = '110px';
+notnow.onclick = () => { window.__popup = 'dismissed'; closeModal(); };
+function closeModal() {
+  document.getElementById('overlay').remove();
+  document.getElementById('modal').remove();
+}
+if (layout === 'shuffled') { row.append(notnow, enable); } else { row.append(enable, notnow); }
+document.title = 'DifficultDesk ' + layout;
+</script>
+</body>
+</html>
