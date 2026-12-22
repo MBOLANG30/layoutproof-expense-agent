@@ -17,6 +17,12 @@ sidebar, 9 prefilled distractor fields and look-alike Save draft / Save & send
 buttons — **completed 2/2 layouts · correct stop 1/1 · wrong clicks 0**, also
 in two consecutive identical runs, at a stated latency cost (23–33 model
 calls, ~2.4–3.5 min/run vs 6 calls / ~54 s on the clean app).
+**Difficult-UI third app (22 Dec 2026, night):** DifficultDesk — a long
+scrollable form (targets below the fold), a modal popup on load and 12px
+labels — **completed 2/2 layouts · correct stop 1/1 · wrong clicks 0**,
+popup dismissed correctly in every run, in two consecutive identical runs
+(36–40 model calls, ~4–4.3 min/run; attempt 1's stop-case failure and its
+fix are kept in RESULTS.md).
 Full numbers, failures and limits: [RESULTS.md](RESULTS.md).
 
 **Demo video (78 s, ≤2 min):**
@@ -69,6 +75,12 @@ Built for this entry (this repo):
   `checker.py` / `run_protocol.py` (chunked 5-element scan + zoom crops +
   confirm-before-act), and `evidence/` from the final two runs. Run it the
   same way: `cd invoicedesk && python3 run_protocol.py`.
+- `difficultdesk/` — the difficult-UI third app: `app/difficultdesk.html`
+  (long scrollable page, modal popup, 12px labels; layouts `original`,
+  `shuffled`, `stop_ambiguous`), its own `agent.py` / `checker.py` /
+  `run_protocol.py` (popup dismiss + scroll-search + Save-count across
+  scroll positions), and `evidence/` from the final run. Run it the same
+  way: `cd difficultdesk && python3 run_protocol.py`.
 
 Reused (not in this repo):
 
@@ -204,12 +216,14 @@ case, iteration history and limits in [RESULTS.md](RESULTS.md).
 
 ## Honest limits
 
-- Two fictional apps: clean 5-element ExpenseDesk and dense 20-element
-  InvoiceDesk (2/2 + 1/1, but ~2.4–3.5 min/run). Both are fictional,
-  high-contrast, single-screen forms; scrolling/popup/small-text real-world
-  UIs remain untested. Badging all 20 dense elements at once scored 0/2 —
-  the chunked scan + confirm-before-act in `invoicedesk/agent.py` is what
-  makes the dense case work, at a latency cost.
+- Three fictional apps: clean 5-element ExpenseDesk, dense 20-element
+  InvoiceDesk (2/2 + 1/1, ~2.4–3.5 min/run) and DifficultDesk with
+  scrolling, a modal popup and 12px labels (2/2 + 1/1, ~4–4.3 min/run).
+  All are fictional, high-contrast forms built for this entry; real-world
+  UIs with live data, animations or lower contrast remain untested.
+  Badging all 20 dense elements at once scored 0/2 — the chunked scan +
+  confirm-before-act (plus scroll-search in `difficultdesk/agent.py`) is
+  what makes the dense/difficult cases work, at a latency cost.
 - The plan is deterministic; VisionPsy2 is the perception layer
   (count/stop, grounding, verify), not a free-form planner — attempts 1–2 in
   RESULTS.md show why at 850M scale.
