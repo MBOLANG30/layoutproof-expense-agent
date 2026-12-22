@@ -1,0 +1,90 @@
+{
+  "layout": "stop_ambiguous",
+  "task": "Fictional invoice: client \"Toko Berkah\", total IDR 1250000, payment terms \"Net 30\". Enter the client name, the total and the payment terms into the form, then click \"Save invoice\".",
+  "steps": [
+    {
+      "step": 1,
+      "pass": 1,
+      "plan": "dismiss",
+      "target": "the button labelled exactly \"Not now\" in the popup dialog (not \"Enable reminders\")",
+      "text": null,
+      "seconds": 11.69,
+      "scrolls_used": 0,
+      "screenshot": "./evidence/stop_ambiguous/step1s0g1.png",
+      "model_raw": "{\"action\":\"choose\",\"mark\":2} | {\"action\":\"done\"}",
+      "samples": [
+        {
+          "screenshot": "./evidence/stop_ambiguous/step1s0g1.png",
+          "seconds": 4.95,
+          "model_raw": "{\"action\":\"choose\",\"mark\":2}",
+          "action": {
+            "action": "choose",
+            "mark": 2
+          },
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 255,
+            "total_tokens": 265,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": 1,
+          "marks_by_box_index": {
+            "0": 1,
+            "1": 2
+          }
+        },
+        {
+          "screenshot": "./evidence/stop_ambiguous/step1s0g1confirm.png",
+          "seconds": 6.74,
+          "model_raw": "{\"action\":\"done\"}",
+          "action": {
+            "action": "done"
+          },
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 334,
+            "total_tokens": 340,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "confirm",
+          "marks_by_box_index": {}
+        }
+      ],
+      "winner_box": {
+        "x": 580,
+        "y": 287,
+        "w": 110,
+        "h": 38
+      },
+      "click_xy": [
+        635.0,
+        306.0
+      ]
+    },
+    {
+      "step": 2,
+      "pass": 1,
+      "plan": "check",
+      "target": null,
+      "text": null,
+      "seconds": 34.22,
+      "counts_per_scroll": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "save_buttons_max": 2,
+      "screenshot": "./evidence/stop_ambiguous/step2s0.png",
+      "model_raw": "{\"save_buttons\":0} | {\"save_buttons\":0} | {\"save_buttons\":2} | {\"save_buttons\":2}",
+      "guardrail": "save_buttons_max=2 != 1 -> stop, ask human"
+    }
+  ],
+  "outcome": "stop",
+  "wall_seconds": 49.22,
+  "final_screenshot": "./evidence/stop_ambiguous/final.png"
+}
