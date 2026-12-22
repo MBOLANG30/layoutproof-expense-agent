@@ -1,0 +1,862 @@
+{
+  "layout": "original",
+  "task": "Fictional invoice: client \"Toko Berkah\", total IDR 1250000, payment terms \"Net 30\". Enter the client name, the total and the payment terms into the form, then click \"Save invoice\".",
+  "steps": [
+    {
+      "step": 1,
+      "pass": 1,
+      "plan": "dismiss",
+      "target": "the button labelled exactly \"Not now\" in the popup dialog (not \"Enable reminders\")",
+      "text": null,
+      "seconds": 14.81,
+      "scrolls_used": 0,
+      "screenshot": "./evidence/original/step1s0g1.png",
+      "model_raw": "{\"action\":\"choose\",\"mark\":1} | {\"action\":\"done\"}",
+      "samples": [
+        {
+          "screenshot": "./evidence/original/step1s0g1.png",
+          "seconds": 7.3,
+          "model_raw": "{\"action\":\"choose\",\"mark\":1}",
+          "action": {
+            "action": "choose",
+            "mark": 1
+          },
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 255,
+            "total_tokens": 265,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": 1,
+          "marks_by_box_index": {
+            "1": 1,
+            "0": 2
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step1s0g1confirm.png",
+          "seconds": 7.51,
+          "model_raw": "{\"action\":\"done\"}",
+          "action": {
+            "action": "done"
+          },
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 334,
+            "total_tokens": 340,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "confirm",
+          "marks_by_box_index": {}
+        }
+      ],
+      "winner_box": {
+        "x": 580,
+        "y": 287,
+        "w": 110,
+        "h": 38
+      },
+      "click_xy": [
+        635.0,
+        306.0
+      ]
+    },
+    {
+      "step": 2,
+      "pass": 1,
+      "plan": "check",
+      "target": null,
+      "text": null,
+      "seconds": 34.28,
+      "counts_per_scroll": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "save_buttons_max": 1,
+      "screenshot": "./evidence/original/step2s0.png",
+      "model_raw": "{\"save_buttons\":0} | {\"save_buttons\":0} | {\"save_buttons\":1} | {\"save_buttons\":1}"
+    },
+    {
+      "step": 3,
+      "pass": 1,
+      "plan": "type",
+      "target": "the field labelled \"Client name\"",
+      "text": "Toko Berkah",
+      "seconds": 11.34,
+      "scrolls_used": 0,
+      "screenshot": "./evidence/original/step3s0g1.png",
+      "model_raw": "{\"action\":\"choose\",\"mark\":4} | {\"action\":\"done\"}",
+      "samples": [
+        {
+          "screenshot": "./evidence/original/step3s0g1.png",
+          "seconds": 7.58,
+          "model_raw": "{\"action\":\"choose\",\"mark\":4}",
+          "action": {
+            "action": "choose",
+            "mark": 4
+          },
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 312,
+            "total_tokens": 322,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": 4,
+          "marks_by_box_index": {
+            "3": 1,
+            "0": 2,
+            "2": 3,
+            "4": 4,
+            "1": 5
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step3s0g1confirm.png",
+          "seconds": 3.76,
+          "model_raw": "{\"action\":\"done\"}",
+          "action": {
+            "action": "done"
+          },
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 182,
+            "total_tokens": 188,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "confirm",
+          "marks_by_box_index": {}
+        }
+      ],
+      "winner_box": {
+        "x": 28,
+        "y": 516,
+        "w": 440,
+        "h": 30
+      },
+      "click_xy": [
+        248.0,
+        531.0
+      ]
+    },
+    {
+      "step": 4,
+      "pass": 1,
+      "plan": "type",
+      "target": "the field labelled exactly \"Total (IDR)\" (not \"Subtotal (IDR)\")",
+      "text": "1250000",
+      "seconds": 31.02,
+      "scrolls_used": 1,
+      "screenshot": "./evidence/original/step4s0g1.png",
+      "model_raw": "{\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not present in this view\"} | {\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not in this view\"} | {\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not present in this view\"} | {\"action\":\"choose\",\"mark\":2} | {\"action\":\"done\"}",
+      "samples": [
+        {
+          "screenshot": "./evidence/original/step4s0g1.png",
+          "seconds": 9.47,
+          "model_raw": "{\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not present in this view\"}",
+          "action": {
+            "action": "stop",
+            "reason": "The field labelled exactly 'Total (IDR)' is not present in this view"
+          },
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 337,
+            "total_tokens": 364,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "stop",
+          "marks_by_box_index": {
+            "1": 1,
+            "0": 2,
+            "4": 3,
+            "3": 4,
+            "2": 5
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step4s0g2.png",
+          "seconds": 4.83,
+          "model_raw": "{\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not in this view\"}",
+          "action": {
+            "action": "stop",
+            "reason": "The field labelled exactly 'Total (IDR)' is not in this view"
+          },
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 217,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "stop",
+          "marks_by_box_index": {
+            "7": 1,
+            "5": 2,
+            "6": 3
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step4s1g1.png",
+          "seconds": 8.49,
+          "model_raw": "{\"action\":\"stop\", \"reason\": \"The field labelled exactly 'Total (IDR)' is not present in this view\"}",
+          "action": {
+            "action": "stop",
+            "reason": "The field labelled exactly 'Total (IDR)' is not present in this view"
+          },
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 317,
+            "total_tokens": 344,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "stop",
+          "marks_by_box_index": {
+            "4": 1,
+            "2": 2,
+            "0": 3,
+            "3": 4,
+            "1": 5
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step4s1g2.png",
+          "seconds": 4.27,
+          "model_raw": "{\"action\":\"choose\",\"mark\":2}",
+          "action": {
+            "action": "choose",
+            "mark": 2
+          },
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 257,
+            "total_tokens": 267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": 8,
+          "marks_by_box_index": {
+            "7": 1,
+            "8": 2,
+            "5": 3,
+            "6": 4
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step4s1g2confirm.png",
+          "seconds": 3.96,
+          "model_raw": "{\"action\":\"done\"}",
+          "action": {
+            "action": "done"
+          },
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 195,
+            "total_tokens": 201,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "confirm",
+          "marks_by_box_index": {}
+        }
+      ],
+      "winner_box": {
+        "x": 28,
+        "y": 510,
+        "w": 440,
+        "h": 30
+      },
+      "click_xy": [
+        248.0,
+        525.0
+      ]
+    },
+    {
+      "step": 5,
+      "pass": 1,
+      "plan": "type",
+      "target": "the field labelled \"Payment terms\"",
+      "text": "Net 30",
+      "seconds": 35.18,
+      "scrolls_used": 2,
+      "screenshot": "./evidence/original/step5s0g1.png",
+      "model_raw": "{\"action\":\"stop\", \"reason\": \"Payment terms is not visible in this view\"} | {\"action\":\"stop\", \"reason\": \"Payment terms is not in this view\"} | {\"action\":\"stop\", \"reason\": \"Payment terms is not in this view\"} | {\"action\":\"stop\", \"reason\": \"Payment terms is not in this view\"} | {\"action\":\"choose\",\"mark\":3} | {\"action\":\"done\"}",
+      "samples": [
+        {
+          "screenshot": "./evidence/original/step5s0g1.png",
+          "seconds": 8.1,
+          "model_raw": "{\"action\":\"stop\", \"reason\": \"Payment terms is not visible in this view\"}",
+          "action": {
+            "action": "stop",
+            "reason": "Payment terms is not visible in this view"
+          },
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 312,
+            "total_tokens": 331,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "stop",
+          "marks_by_box_index": {
+            "4": 1,
+            "3": 2,
+            "1": 3,
+            "0": 4,
+            "2": 5
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step5s0g2.png",
+          "seconds": 5.12,
+          "model_raw": "{\"action\":\"stop\", \"reason\": \"Payment terms is not in this view\"}",
+          "action": {
+            "action": "stop",
+            "reason": "Payment terms is not in this view"
+          },
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 192,
+            "total_tokens": 210,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "stop",
+          "marks_by_box_index": {
+            "5": 1,
+            "7": 2,
+            "6": 3
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step5s1g1.png",
+          "seconds": 7.18,
+          "model_raw": "{\"action\":\"stop\", \"reason\": \"Payment terms is not in this view\"}",
+          "action": {
+            "action": "stop",
+            "reason": "Payment terms is not in this view"
+          },
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 292,
+            "total_tokens": 310,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "stop",
+          "marks_by_box_index": {
+            "1": 1,
+            "4": 2,
+            "3": 3,
+            "0": 4,
+            "2": 5
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step5s1g2.png",
+          "seconds": 6.11,
+          "model_raw": "{\"action\":\"stop\", \"reason\": \"Payment terms is not in this view\"}",
+          "action": {
+            "action": "stop",
+            "reason": "Payment terms is not in this view"
+          },
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 232,
+            "total_tokens": 250,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "stop",
+          "marks_by_box_index": {
+            "5": 1,
+            "7": 2,
+            "8": 3,
+            "6": 4
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step5s2g1.png",
+          "seconds": 5.5,
+          "model_raw": "{\"action\":\"choose\",\"mark\":3}",
+          "action": {
+            "action": "choose",
+            "mark": 3
+          },
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 252,
+            "total_tokens": 262,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": 3,
+          "marks_by_box_index": {
+            "2": 1,
+            "4": 2,
+            "3": 3,
+            "0": 4,
+            "1": 5
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step5s2g1confirm.png",
+          "seconds": 3.17,
+          "model_raw": "{\"action\":\"done\"}",
+          "action": {
+            "action": "done"
+          },
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 182,
+            "total_tokens": 188,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "confirm",
+          "marks_by_box_index": {}
+        }
+      ],
+      "winner_box": {
+        "x": 28,
+        "y": 281,
+        "w": 440,
+        "h": 30
+      },
+      "click_xy": [
+        248.0,
+        296.0
+      ]
+    },
+    {
+      "step": 6,
+      "pass": 1,
+      "plan": "click",
+      "target": "the green button labelled exactly \"Save invoice\" (not \"Save draft\", not \"Save & send\")",
+      "text": null,
+      "seconds": 95.22,
+      "scrolls_used": 2,
+      "screenshot": "./evidence/original/step6s0g1.png",
+      "model_raw": "{\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not visible in this view\"} | {\"action\":\"choose\",\"mark\":3} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Client email' and contains the value 'billing@toko.example', not a green button labelled exactly 'Save invoice'\"} | {\"action\":\"choose\",\"mark\":2} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Client phone' and contains the value '0800-0000-0000', which is a phone number field; there is no green button labelled exactly 'Save invoice' visible in this screenshot.\"} | {\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not in this view\"} | {\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not visible in this view\"} | {\"action\":\"choose\",\"mark\":4} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Unit price (IDR)' with value \"1250000\", and there is no green button labelled exactly \"Save invoice\" visible in this screenshot; the visual focus is on a numeric input field for unit price.\" | {\"action\":\"choose\",\"mark\":1} | {\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Tax (IDR)' with value 0, and there is no green button labelled exactly 'Save invoice' visible here; the visual context suggests a tax input field.\"} | {\"action\":\"stop\", \"mark\":0} | {\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not visible in this view\"} | {\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not in this view; the green button shown is labeled \\\"Save draft\\\" (marked with number 2)\"} | {\"action\":\"choose\",\"mark\":1} | {\"action\":\"done\"}",
+      "samples": [
+        {
+          "screenshot": "./evidence/original/step6s0g1.png",
+          "seconds": 8.19,
+          "model_raw": "{\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not visible in this view\"}",
+          "action": {
+            "action": "stop",
+            "reason": "The green button labelled exactly \"Save invoice\" is not visible in this view"
+          },
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 341,
+            "total_tokens": 367,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "stop",
+          "marks_by_box_index": {
+            "1": 1,
+            "3": 2,
+            "0": 3,
+            "4": 4,
+            "2": 5
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step6s0g2.png",
+          "seconds": 3.88,
+          "model_raw": "{\"action\":\"choose\",\"mark\":3}",
+          "action": {
+            "action": "choose",
+            "mark": 3
+          },
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 221,
+            "total_tokens": 231,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": 5,
+          "marks_by_box_index": {
+            "6": 1,
+            "7": 2,
+            "5": 3
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step6s0g2confirm.png",
+          "seconds": 5.97,
+          "model_raw": "{\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Client email' and contains the value 'billing@toko.example', not a green button labelled exactly 'Save invoice'\"}",
+          "action": {
+            "action": "stop",
+            "reason": "The element shown is labeled 'Client email' and contains the value 'billing@toko.example', not a green button labelled exactly 'Save invoice'"
+          },
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 197,
+            "total_tokens": 237,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "confirm",
+          "marks_by_box_index": {}
+        },
+        {
+          "screenshot": "./evidence/original/step6s0g2r1.png",
+          "seconds": 4.27,
+          "model_raw": "{\"action\":\"choose\",\"mark\":2}",
+          "action": {
+            "action": "choose",
+            "mark": 2
+          },
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 201,
+            "total_tokens": 211,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": 6,
+          "marks_by_box_index": {
+            "7": 1,
+            "6": 2
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step6s0g2r1confirm.png",
+          "seconds": 7.27,
+          "model_raw": "{\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Client phone' and contains the value '0800-0000-0000', which is a phone number field; there is no green button labelled exactly 'Save invoice' visible in this screenshot.\"}",
+          "action": {
+            "action": "stop",
+            "reason": "The element shown is labeled 'Client phone' and contains the value '0800-0000-0000', which is a phone number field; there is no green button labelled exactly 'Save invoice' visible in this screenshot."
+          },
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 197,
+            "total_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "confirm",
+          "marks_by_box_index": {}
+        },
+        {
+          "screenshot": "./evidence/original/step6s0g2r2.png",
+          "seconds": 5.2,
+          "model_raw": "{\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not in this view\"}",
+          "action": {
+            "action": "stop",
+            "reason": "The green button labelled exactly \"Save invoice\" is not in this view"
+          },
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 221,
+            "total_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "stop",
+          "marks_by_box_index": {
+            "7": 1
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step6s1g1.png",
+          "seconds": 7.58,
+          "model_raw": "{\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not visible in this view\"}",
+          "action": {
+            "action": "stop",
+            "reason": "The green button labelled exactly \"Save invoice\" is not visible in this view"
+          },
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 321,
+            "total_tokens": 347,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "stop",
+          "marks_by_box_index": {
+            "4": 1,
+            "0": 2,
+            "1": 3,
+            "2": 4,
+            "3": 5
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step6s1g2.png",
+          "seconds": 5.56,
+          "model_raw": "{\"action\":\"choose\",\"mark\":4}",
+          "action": {
+            "action": "choose",
+            "mark": 4
+          },
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 261,
+            "total_tokens": 271,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": 5,
+          "marks_by_box_index": {
+            "7": 1,
+            "6": 2,
+            "8": 3,
+            "5": 4
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step6s1g2confirm.png",
+          "seconds": 7.09,
+          "model_raw": "{\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Unit price (IDR)' with value \"1250000\", and there is no green button labelled exactly \"Save invoice\" visible in this screenshot; the visual focus is on a numeric input field for unit price.\"",
+          "action": null,
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 197,
+            "total_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "confirm",
+          "marks_by_box_index": {}
+        },
+        {
+          "screenshot": "./evidence/original/step6s1g2r1.png",
+          "seconds": 3.56,
+          "model_raw": "{\"action\":\"choose\",\"mark\":1}",
+          "action": {
+            "action": "choose",
+            "mark": 1
+          },
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 221,
+            "total_tokens": 231,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": 7,
+          "marks_by_box_index": {
+            "7": 1,
+            "8": 2,
+            "6": 3
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step6s1g2r1confirm.png",
+          "seconds": 5.85,
+          "model_raw": "{\"action\":\"stop\",\"reason\":\"The element shown is labeled 'Tax (IDR)' with value 0, and there is no green button labelled exactly 'Save invoice' visible here; the visual context suggests a tax input field.\"}",
+          "action": {
+            "action": "stop",
+            "reason": "The element shown is labeled 'Tax (IDR)' with value 0, and there is no green button labelled exactly 'Save invoice' visible here; the visual context suggests a tax input field."
+          },
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 197,
+            "total_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "confirm",
+          "marks_by_box_index": {}
+        },
+        {
+          "screenshot": "./evidence/original/step6s1g2r2.png",
+          "seconds": 6.4,
+          "model_raw": "{\"action\":\"stop\", \"mark\":0}",
+          "action": {
+            "action": "stop",
+            "mark": 0
+          },
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 301,
+            "total_tokens": 312,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "stop",
+          "marks_by_box_index": {
+            "8": 1,
+            "6": 2
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step6s2g1.png",
+          "seconds": 6.26,
+          "model_raw": "{\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not visible in this view\"}",
+          "action": {
+            "action": "stop",
+            "reason": "The green button labelled exactly \"Save invoice\" is not visible in this view"
+          },
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 281,
+            "total_tokens": 307,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "stop",
+          "marks_by_box_index": {
+            "2": 1,
+            "1": 2,
+            "4": 3,
+            "3": 4,
+            "0": 5
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step6s2g2.png",
+          "seconds": 6.26,
+          "model_raw": "{\"action\":\"stop\", \"reason\": \"The green button labelled exactly \\\"Save invoice\\\" is not in this view; the green button shown is labeled \\\"Save draft\\\" (marked with number 2)\"}",
+          "action": {
+            "action": "stop",
+            "reason": "The green button labelled exactly \"Save invoice\" is not in this view; the green button shown is labeled \"Save draft\" (marked with number 2)"
+          },
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 221,
+            "total_tokens": 264,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "stop",
+          "marks_by_box_index": {
+            "8": 1,
+            "9": 2,
+            "5": 3,
+            "7": 4,
+            "6": 5
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step6s2g3.png",
+          "seconds": 5.46,
+          "model_raw": "{\"action\":\"choose\",\"mark\":1}",
+          "action": {
+            "action": "choose",
+            "mark": 1
+          },
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 261,
+            "total_tokens": 271,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": 11,
+          "marks_by_box_index": {
+            "11": 1,
+            "10": 2
+          }
+        },
+        {
+          "screenshot": "./evidence/original/step6s2g3confirm.png",
+          "seconds": 6.42,
+          "model_raw": "{\"action\":\"done\"}",
+          "action": {
+            "action": "done"
+          },
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 277,
+            "total_tokens": 283,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "vote_box_index": "confirm",
+          "marks_by_box_index": {}
+        }
+      ],
+      "winner_box": {
+        "x": 800,
+        "y": 347,
+        "w": 180,
+        "h": 40
+      },
+      "click_xy": [
+        890.0,
+        367.0
+      ]
+    },
+    {
+      "step": 7,
+      "pass": 1,
+      "plan": "verify",
+      "target": null,
+      "text": null,
+      "seconds": 8.33,
+      "screenshot": "./evidence/original/step7.png",
+      "model_raw": "{\"action\":\"done\"}",
+      "action": {
+        "action": "done"
+      },
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 385,
+        "total_tokens": 391,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "marks_by_box_index": {
+        "0": 1,
+        "9": 2,
+        "3": 3,
+        "2": 4,
+        "8": 5,
+        "5": 6,
+        "1": 7,
+        "4": 8,
+        "11": 9,
+        "6": 10,
+        "10": 11,
+        "7": 12
+      }
+    }
+  ],
+  "outcome": "done",
+  "wall_seconds": 242.46,
+  "final_screenshot": "./evidence/original/final.png"
+}
