@@ -145,6 +145,51 @@ similar labels (Total vs Subtotal, Save invoice vs Save draft) — the
 confirm-before-act zoom is what makes those errors recoverable instead of
 wrong clicks, at a real latency cost.
 
+## Difficult-UI third app — DifficultDesk (22 Dec 2026, night)
+
+The two apps above are single-screen. To test the remaining honest limit, a
+third fictional app was built (`difficultdesk/` in this repo):
+**DifficultDesk** — a long scrollable invoice form (1560px page in a
+1024×640 viewport; Client name, Total, Payment terms and the Save row are
+below the fold), a modal popup on load ("Enable reminders" distractor vs
+"Not now" dismiss), and small 12px field labels, with 12 prefilled
+distractor fields and look-alike buttons (Save draft / Save & send /
+Preview / Print / Delete / Cancel). Same task, same architecture
+(deterministic planner, VisionPsy2 perception only, separate checker),
+same model/server settings, $0, all data fictional. General agent
+additions (not case-specific): an optional popup-dismiss step, scroll-search
+(scan the viewport in 5-element groups; if the target is not found, scroll
+down and rescan), a Save-button count taken across scroll positions
+**before** typing, and badges only on viewport elements whose centre is
+not covered by another element (modal occlusion).
+
+**Final difficult-UI results (attempt 2, confirmed by identical attempt 3):
+completed 2/2 layouts · correct stop 1/1 · wrong clicks 0 — in both runs.
+Popup dismissed correctly ("Not now", never "Enable reminders") in every run.**
+
+| Run | Attempt 2 | Attempt 3 (identical config) | Wrong clicks |
+|---|---|---|---|
+| original | ✅ completed, 236.1 s, 36 model calls | ✅ completed, 242.5 s, 36 calls | 0 / 0 |
+| shuffled | ✅ completed, 254.6 s, 40 model calls | ✅ completed, 255.7 s, 40 calls | 0 / 0 |
+| stop_ambiguous (two Save invoice) | ✅ correct stop, 49.2 s, 6 calls, count max=2 before typing | ✅ correct stop, 49.2 s, 6 calls | 0 / 0 |
+
+Checker confirms the saved record `{client: Toko Berkah, total: 1250000,
+terms: Net 30}`, no prefilled distractor overwritten, popup state
+`dismissed`. Evidence: `difficultdesk/evidence/` (attempt-3 screenshots
+exactly as sent to the model, agent logs, checker verdicts) plus
+`results-attempt2.json` / `results-attempt3.json` and protocol logs.
+
+Iteration (failures kept): attempt 1 scored completed 2/2, wrong clicks 0,
+popup dismissed in all runs, but correct stop **0/1** — the Save count was
+taken after typing, so the ambiguous case typed into all three fields
+before stopping (no wrong click, nothing saved). Moving the count before
+typing (it already scanned across scroll positions) fixed it; attempts 2–3
+above are that configuration. Grounding false positives still occur at
+12px labels (e.g. choosing Client email / Subtotal / Tax for the Save
+button while scrolling); every one was rejected by the confirm-before-act
+zoom with a correct reason, which is why wrong clicks stayed 0 — at a
+latency cost of 36–40 model calls and ~4–4.3 min per difficult run.
+
 ## Iteration history (failures kept, not cherry-picked)
 
 All attempts ran the full 3-layout + 2-stop protocol. Per-attempt evidence
@@ -179,13 +224,16 @@ stopping; our guardrail now enforces its own count deterministically.
 
 ## Limits (honest)
 
-- Two fictional apps: clean 5-element ExpenseDesk (3/3 + 2/2, ~54 s/run)
-  and dense 20-element InvoiceDesk (2/2 + 1/1, but 23–33 model calls and
-  ~2.4–3.5 min/run with chunked scan + confirm-before-act). Both are
-  fictional, high-contrast, single-screen forms; dense real-world UIs with
-  scrolling, popups, small text or live data remain untested.
+- Three fictional apps: clean 5-element ExpenseDesk (3/3 + 2/2, ~54 s/run),
+  dense 20-element InvoiceDesk (2/2 + 1/1, 23–33 model calls,
+  ~2.4–3.5 min/run) and DifficultDesk (2/2 + 1/1, 36–40 model calls,
+  ~4–4.3 min/run) with scrolling, a modal popup and 12px labels. All are
+  fictional, high-contrast forms built for this entry; real-world UIs with
+  live data, animations, nested scroll areas or lower contrast remain
+  untested.
 - Latency ~5–10 s per model call on this CPU VM (~54 s per clean run;
-  ~2.4–3.5 min per dense run because of the scan+confirm calls);
+  ~2.4–3.5 min per dense run, ~4–4.3 min per difficult run, because of
+  the scan+confirm+scroll calls);
   a demo video needs an honest time-lapse with real times stated.
 - The plan is deterministic; VisionPsy2 is the perception layer
   (count/stop, grounding, verify), not a free-form planner — attempts 1–2
